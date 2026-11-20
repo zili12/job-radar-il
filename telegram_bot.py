@@ -143,6 +143,25 @@ def _ask_followups(chat, job):
         })
 
 
+def _catch_up_applied(state, chat, fetch_details):
+    """'הגשתי' presses logged before the tracker was set up: add them to the sheet once."""
+    import tracker
+    done = state.setdefault("tracked_ids", [])
+    added = 0
+    try:
+        with open(FEEDBACK_FILE, encoding="utf-8") as f:
+            ids = [r.get("job_id") for r in map(json.loads, f) if r.get("verdict") == "applied"]
+    except (OSError, ValueError):
+        return 0
+    for job_id in dict.fromkeys(i for i in ids if i and i not in done):
+        job = tracker.record_application(state, job_id, fetch_details)
+        done.append(job_id)
+        if job:
+            added += 1
+            _ask_followups(chat, {**job, "job_id": job_id})
+    return added
+
+
 def collect_feedback(state, fetch_details=None):
     """Reads button presses / replies since the last run and appends them to feedback.jsonl.
     Also feeds the application tracker: the 'הגשתי' button, answers to its questions, and job links you send."""
@@ -178,10 +197,11 @@ def collect_feedback(state, fetch_details=None):
                     "reply_markup": {"inline_keyboard": [[{"text": f"נרשם: {VERDICT_LABELS.get(verdict, verdict)}",
                                                            "callback_data": "fb:noop:0"}]]},
                 })
-                if verdict == "applied" and tracking:
+                if verdict == "applied" and tracking and job_id not in state.setdefault("tracked_ids", []):
                     job = tracker.record_application(state, job_id, fetch_details)
                     if job:
                         tracked += 1
+                        state["tracked_ids"].append(job_id)
                         _ask_followups(my_chat, {**job, "job_id": job_id})
             continue
         m = u.get("message")
@@ -202,6 +222,8 @@ def collect_feedback(state, fetch_details=None):
             _ask_followups(my_chat, job)
             continue
         records.append({"ts": now(), "verdict": "comment", "comment": text[:500], "message": replied[:300]})
+    if tracking:
+        tracked += _catch_up_applied(state, my_chat, fetch_details)
     if records:
         with open(FEEDBACK_FILE, "a", encoding="utf-8") as f:
             for r in records:
