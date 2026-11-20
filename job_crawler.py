@@ -1052,7 +1052,7 @@ def main():
     backfill = not state.get("backfill_done", False)
     try:
         import telegram_bot
-        telegram_bot.collect_feedback(state)
+        telegram_bot.collect_feedback(state, fetch_job_details)
         save_json(STATE_FILE, state)
     except Exception as exc:
         print(f"[!] Telegram feedback step failed: {exc}")

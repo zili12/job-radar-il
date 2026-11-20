@@ -11,6 +11,7 @@ to tune the scoring weights.
 """
 
 import os
+import re
 import json
 import time
 from datetime import datetime
@@ -124,17 +125,41 @@ def send_payloads(payloads):
     return failed
 
 
-def collect_feedback(state):
-    """Reads button presses / replies since the last run and appends them to feedback.jsonl."""
+QUESTION_TAG = re.compile(r"\b(via|cv)-([0-9a-zA-Z]{8,20})\b")
+QUESTIONS = {
+    "via": "דרך מי הגשת? אפשר לכתוב שם של מכיר, חברת השמה, או ישירות",
+    "cv": "איזו גרסה של קורות החיים שלחת?",
+}
+
+
+def _ask_followups(chat, job):
+    """Two force-reply questions; your answers are written to the sheet on the next run."""
+    for field, q in QUESTIONS.items():
+        _api("sendMessage", {
+            "chat_id": chat, "parse_mode": "HTML",
+            "text": f"{RLM}<b>{escape(job.get('title') or '')}</b> | {escape(job.get('company') or '')}\n"
+                    f"{RLM}{q}\n{RLM}<i>לענות בתגובה להודעה הזו</i>\n{field}-{job['job_id']}",
+            "reply_markup": {"force_reply": True, "input_field_placeholder": "תשובה"},
+        })
+
+
+def collect_feedback(state, fetch_details=None):
+    """Reads button presses / replies since the last run and appends them to feedback.jsonl.
+    Also feeds the application tracker: the 'הגשתי' button, answers to its questions, and job links you send."""
     if not enabled():
         return 0
+    import tracker
+    tracking = tracker.enabled()
+    if tracking:
+        tracker.flush(state)
     my_chat = str(_env("TELEGRAM_CHAT_ID"))
     offset = state.get("telegram_offset")
     payload = {"timeout": 0, "allowed_updates": ["callback_query", "message"]}
     if offset:
         payload["offset"] = offset
     updates = _api("getUpdates", payload) or []
-    records = []
+    records, tracked = [], 0
+    now = lambda: datetime.now().isoformat(timespec="minutes")
     for u in updates:
         state["telegram_offset"] = u["update_id"] + 1
         cq = u.get("callback_query")
@@ -145,25 +170,45 @@ def collect_feedback(state):
             parts = str(cq.get("data", "")).split(":")
             if len(parts) == 3 and parts[0] == "fb" and parts[1] != "noop":
                 verdict, job_id = parts[1], parts[2]
-                records.append({"ts": datetime.now().isoformat(timespec="minutes"), "job_id": job_id,
-                                "verdict": verdict, "message": (msg.get("text") or "")[:300]})
+                records.append({"ts": now(), "job_id": job_id, "verdict": verdict,
+                                "message": (msg.get("text") or "")[:300]})
                 _api("answerCallbackQuery", {"callback_query_id": cq["id"], "text": "נרשם"})
                 _api("editMessageReplyMarkup", {
                     "chat_id": msg["chat"]["id"], "message_id": msg["message_id"],
                     "reply_markup": {"inline_keyboard": [[{"text": f"נרשם: {VERDICT_LABELS.get(verdict, verdict)}",
                                                            "callback_data": "fb:noop:0"}]]},
                 })
+                if verdict == "applied" and tracking:
+                    job = tracker.record_application(state, job_id, fetch_details)
+                    if job:
+                        tracked += 1
+                        _ask_followups(my_chat, {**job, "job_id": job_id})
             continue
         m = u.get("message")
-        if m and str(m.get("chat", {}).get("id")) == my_chat and m.get("text") and not m["text"].startswith("/"):
-            replied = (m.get("reply_to_message") or {}).get("text", "")
-            records.append({"ts": datetime.now().isoformat(timespec="minutes"), "verdict": "comment",
-                            "comment": m["text"][:500], "message": replied[:300]})
-    records = [r for r in records if r.get("verdict") != "noop"]
+        if not (m and str(m.get("chat", {}).get("id")) == my_chat and m.get("text")) or m["text"].startswith("/"):
+            continue
+        text = m["text"].strip()
+        replied = (m.get("reply_to_message") or {}).get("text", "")
+        tag = QUESTION_TAG.search(replied)
+        if tag and tracking:
+            tracker.update_field(state, tag.group(2), tag.group(1), text)
+            records.append({"ts": now(), "job_id": tag.group(2), "verdict": f"answer_{tag.group(1)}", "comment": text[:500]})
+            continue
+        link = tracker.URL_RE.search(text)
+        if link and not replied and tracking:
+            job = tracker.record_manual(state, link.group(0), fetch_details)
+            tracked += 1
+            records.append({"ts": now(), "job_id": job["job_id"], "verdict": "applied_manual", "comment": text[:500]})
+            _ask_followups(my_chat, job)
+            continue
+        records.append({"ts": now(), "verdict": "comment", "comment": text[:500], "message": replied[:300]})
     if records:
         with open(FEEDBACK_FILE, "a", encoding="utf-8") as f:
             for r in records:
                 f.write(json.dumps(r, ensure_ascii=False) + "\n")
-        _api("sendMessage", {"chat_id": my_chat, "text": f"{RLM}📝 נרשמו {len(records)} משובים. תודה!"})
-    print(f"[*] Telegram feedback collected: {len(records)}")
+        note = f"{RLM}📝 נרשמו {len(records)} משובים."
+        if tracked:
+            note += f"\n{RLM}📋 נוספו {tracked} הגשות לגיליון."
+        _api("sendMessage", {"chat_id": my_chat, "text": note})
+    print(f"[*] Telegram feedback collected: {len(records)} (applications tracked: {tracked})")
     return len(records)

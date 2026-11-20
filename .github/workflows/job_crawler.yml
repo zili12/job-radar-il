@@ -73,6 +73,8 @@ jobs:
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TRACKER_URL: ${{ secrets.TRACKER_URL }}
+          TRACKER_TOKEN: ${{ secrets.TRACKER_TOKEN }}
         run: |
           python job_crawler.py
 
