@@ -313,5 +313,48 @@
     ],
     "posted": "",
     "job_id": "a7acbc4237a72a95"
+  },
+  {
+    "company": "Orteco Projects Ltd",
+    "title": "Back End Developer",
+    "referral_contact": "LinkedIn",
+    "referral_type": "LinkedIn",
+    "location": "Tel Aviv",
+    "url": "https://www.linkedin.com/jobs/view/4494513829/",
+    "experience": "3+ years backend (Senior)",
+    "discovered_at": "2026-12-02T06:07:16.445070",
+    "source": "linkedin",
+    "match_score": 67,
+    "match_reason": "יש לך Node.js ו-REST APIs שמתאימים, אבל התפקיד הוא Senior ודורש 3+ שנות ניסיון ואתה בעל כ-1.5 שנה בלבד.",
+    "score_breakdown": [
+      "דורש 3 שנים +0",
+      "סטאק תואם +15",
+      "בונה מוצר בינה מלאכותית +12",
+      "סיכוי נמוך לזימון -10"
+    ],
+    "posted": "2026-11-30",
+    "job_id": "6af6f62d95d61969"
+  },
+  {
+    "company": "MONTICELLOAM, LLC",
+    "title": "AI Engineer",
+    "referral_contact": "LinkedIn",
+    "referral_type": "LinkedIn",
+    "location": "Tel Aviv",
+    "url": "https://www.linkedin.com/jobs/view/4471168416/",
+    "experience": "no explicit years stated, open to varied backgrounds",
+    "discovered_at": "2026-12-02T06:07:59.354951",
+    "source": "linkedin",
+    "match_score": 81,
+    "match_reason": "הסטאק שלך (Python, React, AWS) מתאים מאוד, אך חסר לך ניסיון מעשי בבניית pipelines ו-agent orchestration עם LLMs בפרודקשן.",
+    "score_breakdown": [
+      "שנים לא צוינו +5",
+      "סטאק תואם +15",
+      "חסר כחובה: LLM agent orchestration / document extraction pipelines -6",
+      "פול סטאק בתיאור +5",
+      "בונה מוצר בינה מלאכותית +12"
+    ],
+    "posted": "2026-11-17",
+    "job_id": "5c52287914798c53"
   }
 ]
