@@ -126,5 +126,192 @@
     ],
     "posted": "",
     "job_id": "adeb485c3898b029"
+  },
+  {
+    "company": "inManage",
+    "title": "מפתח/ת REACT מתחיל/ה",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Unspecified",
+    "url": "https://www.inmanage.co.il/משרת_מפתח_React_מתחיל",
+    "experience": "ג'וניור, ללא דרישת שנים מפורשת",
+    "discovered_at": "2026-12-02T02:16:29.103306",
+    "source": "career_page",
+    "match_score": 75,
+    "match_reason": "הניסיון שלך ב-React, JavaScript ו-React Native מתאים מצוין לדרישות התפקיד.",
+    "score_breakdown": [
+      "שנים לא צוינו +5",
+      "סטאק תואם +15",
+      "סיכוי גבוה לזימון +5"
+    ],
+    "posted": "",
+    "job_id": "dddd077ef4ec847c"
+  },
+  {
+    "company": "inManage",
+    "title": "מפתח/ת React Native מתחיל/ה",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Unspecified",
+    "url": "https://www.inmanage.co.il/מפתח/ת_React_Native_מתחיל/ה",
+    "experience": "entry-level, no years stated",
+    "discovered_at": "2026-12-02T02:16:58.190153",
+    "source": "career_page",
+    "match_score": 63,
+    "match_reason": "יש לך ניסיון חזק ב-React ו-React Native אך חסר לך ניסיון בסביבות Android Studio ו-Xcode שנדרשות כחובה.",
+    "score_breakdown": [
+      "דורש 0 שנים +10",
+      "סטאק תואם +15",
+      "חסר כחובה: Android Studio, Xcode -12"
+    ],
+    "posted": "",
+    "job_id": "5f485a0227d5dbe8"
+  },
+  {
+    "company": "Komodor",
+    "title": "AI Software Engineer Tel Aviv > Engineering > Full time",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Tel Aviv",
+    "url": "https://komodor.com/job/4E.47C/ai-software-engineer/",
+    "experience": "Not specified, implies senior-level",
+    "discovered_at": "2026-12-02T02:17:33.528644",
+    "source": "career_page",
+    "match_score": 62,
+    "match_reason": "יש לך עניין וניסיון ב-AI וב-backend, אך התפקיד דורש ניסיון בכיר בהובלת פיתוח מורכב שעולה על הניסיון של כשנה וחצי שיש לך.",
+    "score_breakdown": [
+      "שנים לא צוינו +5",
+      "סטאק תואם חלקית +5",
+      "בונה מוצר בינה מלאכותית +12",
+      "סיכוי נמוך לזימון -10"
+    ],
+    "posted": "",
+    "job_id": "3c672e79556e9d63"
+  },
+  {
+    "company": "monday.com",
+    "title": "AI Engineer (render.ai) Tel-Aviv, IL",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Tel Aviv",
+    "url": "https://monday.com/careers/077675a8-bfb6-47f4-a466-347561c26258",
+    "experience": "Not specified",
+    "discovered_at": "2026-12-02T02:18:16.354160",
+    "source": "career_page",
+    "match_score": 60,
+    "match_reason": "יש לך ניסיון חזק ב-TypeScript ו-Python ובעבודה עם כלי AI, אבל חסר לך ניסיון production ב-prompt engineering, בניית evaluation frameworks ומעקב אחרי מודלים בקנה מידה.",
+    "score_breakdown": [
+      "שנים לא צוינו +5",
+      "סטאק תואם +15",
+      "חסר כחובה: LLM evaluation frameworks, production AI monitoring -12",
+      "בונה מוצר בינה מלאכותית +12",
+      "סיכוי נמוך לזימון -10"
+    ],
+    "posted": "",
+    "job_id": "eee65b05c1c29187"
+  },
+  {
+    "company": "Next Insurance",
+    "title": "Frontend Engineer",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Kfar Saba",
+    "url": "https://job-boards.greenhouse.io/nextinsurance66/jobs/7805602003",
+    "experience": "2+ years",
+    "discovered_at": "2026-12-02T02:18:53.349534",
+    "source": "career_page",
+    "match_score": 72,
+    "match_reason": "הסטאק (JS/Node/NestJS, כלי AI כמו Claude Code) מתאים לך, אך הדרישה ל-2 שנות ניסיון בפיתוח בקנה מידה גדול גבוהה במקצת מהניסיון שלך.",
+    "score_breakdown": [
+      "דורש 2 שנים +10",
+      "סטאק תואם +15",
+      "חסר כחובה: automation testing -6",
+      "עבודה עם כלי בינה מלאכותית +3"
+    ],
+    "posted": "",
+    "job_id": "5bd28cd652c0bc89"
+  },
+  {
+    "company": "Nisha Group",
+    "title": "Fullstack Software Developer",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Tel Aviv",
+    "url": "https://www.nisha.co.il/job/11995/",
+    "experience": "no experience required",
+    "discovered_at": "2026-12-02T02:19:31.526703",
+    "source": "career_page",
+    "match_score": 75,
+    "match_reason": "משרת Fullstack ללא ניסיון שמקבלת ידע ב-JavaScript כתחליף ל-Java, מה שמתאים לרקע שלך, אך הצוות עובד גם ב-Java שאין לך בה ניסיון.",
+    "score_breakdown": [
+      "שנים לא צוינו +5",
+      "סטאק תואם חלקית +5",
+      "פול סטאק בכותרת +15"
+    ],
+    "posted": "",
+    "job_id": "d91efbabd0d9ff2e"
+  },
+  {
+    "company": "upwind",
+    "title": "Frontend Software Engineer Tel Aviv  ·  Full-time",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Tel Aviv",
+    "url": "https://www.upwind.io/careers/co/tel-aviv/CA.042/frontend-software-engineer/all",
+    "experience": "experienced (not specified)",
+    "discovered_at": "2026-12-02T02:24:17.238746",
+    "source": "career_page",
+    "match_score": 64,
+    "match_reason": "יש לך ניסיון טוב עם React ו-TypeScript אך חסר לך ניסיון עם WebGL, והתפקיד דורש פרונט-אנד טהור ללא פיתוח צד שרת.",
+    "score_breakdown": [
+      "שנים לא צוינו +5",
+      "סטאק תואם +15",
+      "חסר כחובה: WebGL -6"
+    ],
+    "posted": "",
+    "job_id": "e8ad6a8391fa519a"
+  },
+  {
+    "company": "WeDev",
+    "title": "Junior Fullstack Software Developer",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Holon",
+    "url": "https://job-boards.eu.greenhouse.io/wedev/jobs/4871703101",
+    "experience": "Junior, no fixed minimum stated",
+    "discovered_at": "2026-12-02T02:25:10.026356",
+    "source": "career_page",
+    "match_score": 90,
+    "match_reason": "יש לך התאמה מצוינת - Node.js, Vue/React ו-MongoDB הם בדיוק המחסנית שבה אתה עובד כיום, וזה תפקיד Full-Stack ברמת Junior המתאים לניסיון שלך.",
+    "score_breakdown": [
+      "שנים לא צוינו +5",
+      "סטאק תואם +15",
+      "פול סטאק בכותרת +15",
+      "סיכוי גבוה לזימון +5"
+    ],
+    "posted": "",
+    "job_id": "0ba3bb30e558a14e"
+  },
+  {
+    "company": "Shavit Software",
+    "title": "Prompt Engineer",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "מרכז",
+    "url": "https://shavit-soft.co.il/jobs/prompt-engineer/",
+    "experience": "not specified",
+    "discovered_at": "2026-12-02T02:25:53.596487",
+    "source": "career_page",
+    "match_score": 60,
+    "match_reason": "יש לך ניסיון בפייתון ואינטגרציות API, אבל חסר לך ניסיון מעשי עם Vector DB ובניית RAG Pipelines שהם דרישות מרכזיות בתפקיד.",
+    "score_breakdown": [
+      "שנים לא צוינו +5",
+      "סטאק תואם +15",
+      "חסר כחובה: Vector DB, RAG pipelines -12",
+      "בונה מוצר בינה מלאכותית +12",
+      "סיכוי נמוך לזימון -10"
+    ],
+    "posted": "",
+    "job_id": "a7acbc4237a72a95"
   }
 ]
