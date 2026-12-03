@@ -356,5 +356,110 @@
     ],
     "posted": "2026-11-17",
     "job_id": "5c52287914798c53"
+  },
+  {
+    "company": "Google",
+    "title": "Software Engineer III, Google Cloud Storage",
+    "referral_contact": "LinkedIn",
+    "referral_type": "LinkedIn",
+    "location": "Tel Aviv",
+    "url": "https://www.linkedin.com/jobs/view/4496933509/",
+    "experience": "2 years (or 1 with advanced degree)",
+    "discovered_at": "2026-12-03T07:03:08.816936",
+    "source": "linkedin",
+    "match_score": 60,
+    "match_reason": "יש לך ניסיון רלוונטי בפיתוח תוכנה שעונה טכנית על הדרישות, אבל גוגל מציבה רף תחרותי מאוד שגם מועמדים מנוסים ממך נדחים ממנו.",
+    "score_breakdown": [
+      "דורש 2 שנים +10",
+      "סטאק תואם חלקית +5",
+      "פול סטאק בתיאור +5",
+      "סיכוי נמוך לזימון -10"
+    ],
+    "posted": "2026-12-02",
+    "job_id": "9e3f8cde44c42738"
+  },
+  {
+    "company": "Google",
+    "title": "Software Engineer III, Filestore, Google Cloud",
+    "referral_contact": "LinkedIn",
+    "referral_type": "LinkedIn",
+    "location": "Tel Aviv",
+    "url": "https://www.linkedin.com/jobs/view/4496952764/",
+    "experience": "2 years (or 1 with advanced degree)",
+    "discovered_at": "2026-12-03T07:03:08.816973",
+    "source": "linkedin",
+    "match_score": 60,
+    "match_reason": "יש לך ניסיון רלוונטי בפיתוח תוכנה שעונה טכנית על הדרישות, אבל גוגל מציבה רף תחרותי מאוד שגם מועמדים מנוסים ממך נדחים ממנו.",
+    "score_breakdown": [
+      "דורש 2 שנים +10",
+      "סטאק תואם חלקית +5",
+      "פול סטאק בתיאור +5",
+      "סיכוי נמוך לזימון -10"
+    ],
+    "posted": "2026-12-02",
+    "job_id": "253d8cabdd5f23f6"
+  },
+  {
+    "company": "Kobre & Kim",
+    "title": "AI Engineer",
+    "referral_contact": "LinkedIn",
+    "referral_type": "LinkedIn",
+    "location": "Tel Aviv",
+    "url": "https://www.linkedin.com/jobs/view/4496941154/",
+    "experience": "not explicitly stated",
+    "discovered_at": "2026-12-03T07:03:08.817031",
+    "source": "linkedin",
+    "match_score": 70,
+    "match_reason": "הניסיון שלך ב-Python/TypeScript ו-MCP מתאים מאוד לתפקיד, אבל חסר לך ניסיון מעשי בבניית אינטגרציות עם LLM APIs וב-OAuth.",
+    "score_breakdown": [
+      "שנים לא צוינו +5",
+      "סטאק תואם +15",
+      "חסר כחובה: Hands-on LLM API integration (tool use/prompt design), OAuth -12",
+      "בונה מוצר בינה מלאכותית +12"
+    ],
+    "posted": "2026-12-02",
+    "job_id": "b8b142693b73620f"
+  },
+  {
+    "company": "NVIDIA",
+    "title": "AI Engineering Platform Development Engineer",
+    "referral_contact": "LinkedIn",
+    "referral_type": "LinkedIn",
+    "location": "Yokneam Ilit",
+    "url": "https://www.linkedin.com/jobs/view/4497288991/",
+    "experience": "not stated",
+    "discovered_at": "2026-12-03T07:04:03.929018",
+    "source": "linkedin",
+    "match_score": 62,
+    "match_reason": "יש לך ניסיון עם Python, Docker ו-AWS, אבל התפקיד דורש הבנה מערכתית עמוקה וניסיון בבניית פלטפורמות AI אוטונומיות בסדר גודל שחורג מהניסיון שלך.",
+    "score_breakdown": [
+      "שנים לא צוינו +5",
+      "סטאק תואם חלקית +5",
+      "בונה מוצר בינה מלאכותית +12",
+      "סיכוי נמוך לזימון -10"
+    ],
+    "posted": "2026-12-02",
+    "job_id": "662ac6cdf7fc23ae"
+  },
+  {
+    "company": "AIT Worldwide Logistics",
+    "title": "Founding Software Engineer, Skunkworks",
+    "referral_contact": "LinkedIn",
+    "referral_type": "LinkedIn",
+    "location": "Tel Aviv",
+    "url": "https://www.linkedin.com/jobs/view/4461873255/",
+    "experience": "not stated",
+    "discovered_at": "2026-12-03T07:04:03.929151",
+    "source": "linkedin",
+    "match_score": 62,
+    "match_reason": "יש לך ניסיון רלוונטי בפיתוח ובכלי AI, אבל זו משרת 'Founding Engineer' שדורשת ניסיון מוכח ומעמיק בבניית מערכות production בסקייל גדול, מעבר לניסיון שלך.",
+    "score_breakdown": [
+      "שנים לא צוינו +5",
+      "סטאק תואם חלקית +5",
+      "בונה מוצר בינה מלאכותית +12",
+      "סיכוי נמוך לזימון -10"
+    ],
+    "posted": "2026-12-02",
+    "job_id": "9a0709a7286be946"
   }
 ]
