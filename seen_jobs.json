@@ -461,5 +461,71 @@
     ],
     "posted": "2026-12-02",
     "job_id": "9a0709a7286be946"
+  },
+  {
+    "company": "ZEDGE",
+    "title": "Junior Full Stack Engineer",
+    "referral_contact": "LinkedIn",
+    "referral_type": "LinkedIn",
+    "location": "Tel Aviv",
+    "url": "https://www.linkedin.com/jobs/view/4486694212/",
+    "experience": "1-2 years",
+    "discovered_at": "2026-12-04T07:00:19.414532",
+    "source": "linkedin",
+    "match_score": 98,
+    "match_reason": "יש לך בדיוק את הסטאק הנדרש (React, TypeScript, Node.js) ואת ניסיון הכלים של AI, ורמת הניסיון הנדרשת (1-2 שנים) מתאימה לך.",
+    "score_breakdown": [
+      "דורש 1 שנים +10",
+      "סטאק תואם +15",
+      "פול סטאק בכותרת +15",
+      "עבודה עם כלי בינה מלאכותית +3",
+      "סיכוי גבוה לזימון +5"
+    ],
+    "posted": "2026-12-03",
+    "job_id": "6e27fe10b68c63ce"
+  },
+  {
+    "company": "Deloitte",
+    "title": "Full Stack Developer",
+    "referral_contact": "LinkedIn",
+    "referral_type": "LinkedIn",
+    "location": "Tel Aviv",
+    "url": "https://www.linkedin.com/jobs/view/4498124526/",
+    "experience": "3-4 years",
+    "discovered_at": "2026-12-04T07:00:55.615571",
+    "source": "linkedin",
+    "match_score": 60,
+    "match_reason": "יש לך Python ו-React שמתאימים, אבל חסר לך ניסיון מעשי ב-GenAI/RAG/LangChain והדרישה היא ל-3-4 שנות ניסיון שעדיין אין לך.",
+    "score_breakdown": [
+      "דורש 3 שנים +0",
+      "סטאק תואם חלקית +5",
+      "חסר כחובה: LangChain, RAG/vector databases -12",
+      "פול סטאק בכותרת +15",
+      "בונה מוצר בינה מלאכותית +12",
+      "סיכוי נמוך לזימון -10"
+    ],
+    "posted": "2026-12-03",
+    "job_id": "3c9a866f61628016"
+  },
+  {
+    "company": "Wix",
+    "title": "Full Stack Engineer - Wix Code",
+    "referral_contact": "LinkedIn",
+    "referral_type": "LinkedIn",
+    "location": "Tel Aviv",
+    "url": "https://www.linkedin.com/jobs/view/4482073651/",
+    "experience": "not specified, implies experienced engineer",
+    "discovered_at": "2026-12-04T07:00:55.615620",
+    "source": "linkedin",
+    "match_score": 97,
+    "match_reason": "הסטאק שלך (TypeScript, React, Node.js) מתאים מצוין לתפקיד, אבל הציפייה היא ל'מהנדס מנוסה' ברמה שעולה על הניסיון שלך.",
+    "score_breakdown": [
+      "שנים לא צוינו +5",
+      "סטאק תואם +15",
+      "פול סטאק בכותרת +15",
+      "בונה מוצר בינה מלאכותית +12"
+    ],
+    "posted": "2026-12-03",
+    "job_id": "54233158662786b2"
   }
 ]
