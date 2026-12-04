@@ -527,5 +527,24 @@
     ],
     "posted": "2026-12-03",
     "job_id": "54233158662786b2"
+  },
+  {
+    "company": "Chile Business Apartments",
+    "title": "Software Engineer",
+    "referral_contact": "LinkedIn",
+    "referral_type": "LinkedIn",
+    "location": "Israel (unspecified)",
+    "url": "https://www.linkedin.com/jobs/view/4498532943/",
+    "experience": "2-4 years preferred",
+    "discovered_at": "2026-12-04T16:12:48.260837",
+    "source": "linkedin",
+    "match_score": 65,
+    "match_reason": "משרת Software Engineer כללית בישראל עם Python/JavaScript שמתאימים לך, אך התיאור כללי מאוד והדרישה ל-2-4 שנות ניסיון גבוהה מעט מהרקע שלך.",
+    "score_breakdown": [
+      "דורש 2 שנים +10",
+      "סטאק תואם חלקית +5"
+    ],
+    "posted": "2026-12-04",
+    "job_id": "8724e8e2bbb363df"
   }
 ]
