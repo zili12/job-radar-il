@@ -588,5 +588,26 @@
     ],
     "posted": "2026-12-06",
     "job_id": "b5c687cf1d00a616"
+  },
+  {
+    "company": "Meta",
+    "title": "Machine Learning Engineer",
+    "referral_contact": "LinkedIn",
+    "referral_type": "LinkedIn",
+    "location": "Tel Aviv",
+    "url": "https://www.linkedin.com/jobs/view/4463961947/",
+    "experience": "not explicitly stated, implies senior/lead-level track record",
+    "discovered_at": "2026-12-06T23:17:08.336690",
+    "source": "linkedin",
+    "match_score": 62,
+    "match_reason": "התפקיד דורש ניסיון בהובלת פרויקטים טכנולוגיים מורכבים וליבת למידת מכונה, מעבר לרמת הניסיון שלך.",
+    "score_breakdown": [
+      "שנים לא צוינו +5",
+      "סטאק תואם חלקית +5",
+      "בונה מוצר בינה מלאכותית +12",
+      "סיכוי נמוך לזימון -10"
+    ],
+    "posted": "2026-12-06",
+    "job_id": "df7b06bd898c017c"
   }
 ]
