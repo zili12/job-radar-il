@@ -568,5 +568,25 @@
     ],
     "posted": "2026-12-06",
     "job_id": "4712383f46636bf3"
+  },
+  {
+    "company": "Appdome",
+    "title": "Software Engineer",
+    "referral_contact": "LinkedIn",
+    "referral_type": "LinkedIn",
+    "location": "Tel Aviv",
+    "url": "https://www.linkedin.com/jobs/view/4489381687/",
+    "experience": "2+ years dev experience, Python/SQL",
+    "discovered_at": "2026-12-06T15:37:31.035953",
+    "source": "linkedin",
+    "match_score": 87,
+    "match_reason": "הסטאק שלך בפייתון ובכלי AI מתאים מאוד לתפקיד, גם אם הניסיון הנדרש (2 שנים) מעל הניסיון בפועל שלך.",
+    "score_breakdown": [
+      "דורש 2 שנים +10",
+      "סטאק תואם +15",
+      "בונה מוצר בינה מלאכותית +12"
+    ],
+    "posted": "2026-12-06",
+    "job_id": "b5c687cf1d00a616"
   }
 ]
