@@ -546,5 +546,27 @@
     ],
     "posted": "2026-12-04",
     "job_id": "8724e8e2bbb363df"
+  },
+  {
+    "company": "Adte",
+    "title": "Junior Full-Stack Developer",
+    "referral_contact": "LinkedIn",
+    "referral_type": "LinkedIn",
+    "location": "Tel Aviv",
+    "url": "https://www.linkedin.com/jobs/view/4497789534/",
+    "experience": "Entry level, no professional experience required",
+    "discovered_at": "2026-12-06T14:40:14.082008",
+    "source": "linkedin",
+    "match_score": 98,
+    "match_reason": "התפקיד דורש Full-Stack עם TypeScript/NestJS/React ועבודה יומיומית עם כלי AI כמו Claude Code - מתאים מאוד לניסיון שלך, גם בלי רקע ב-Go.",
+    "score_breakdown": [
+      "דורש 0 שנים +10",
+      "סטאק תואם +15",
+      "פול סטאק בכותרת +15",
+      "עבודה עם כלי בינה מלאכותית +3",
+      "סיכוי גבוה לזימון +5"
+    ],
+    "posted": "2026-12-06",
+    "job_id": "4712383f46636bf3"
   }
 ]
