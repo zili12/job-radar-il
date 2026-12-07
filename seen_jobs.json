@@ -672,5 +672,25 @@
     ],
     "posted": "2026-12-07",
     "job_id": "4f1c8afe06ffcd23"
+  },
+  {
+    "company": "Ryware",
+    "title": "Back End Developer",
+    "referral_contact": "LinkedIn",
+    "referral_type": "LinkedIn",
+    "location": "Remote (Israel)",
+    "url": "https://www.linkedin.com/jobs/view/4497787933/",
+    "experience": "Entry level",
+    "discovered_at": "2026-12-07T19:06:11.341372",
+    "source": "linkedin",
+    "match_score": 65,
+    "match_reason": "התפקיד דורש ניסיון כללי בבק אנד בלבד ללא טכנולוגיה ספציפית חובה, ורמת הניסיון שלך (כניסה) מתאימה היטב לדרישות.",
+    "score_breakdown": [
+      "שנים לא צוינו +5",
+      "סטאק תואם חלקית +5",
+      "סיכוי גבוה לזימון +5"
+    ],
+    "posted": "2026-12-07",
+    "job_id": "459a9499989d9544"
   }
 ]
