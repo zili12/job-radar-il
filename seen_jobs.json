@@ -609,5 +609,68 @@
     ],
     "posted": "2026-12-06",
     "job_id": "df7b06bd898c017c"
+  },
+  {
+    "company": "high lander",
+    "title": "Software Engineer",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Tel Aviv",
+    "url": "https://www.highlander.io/software-engineer",
+    "experience": "all levels (junior to senior)",
+    "discovered_at": "2026-12-07T17:27:52.901917",
+    "source": "career_page",
+    "match_score": 67,
+    "match_reason": "התפקיד גמיש לרמות ניסיון ודורש שימוש ב-AI בעבודה היומיומית שמתאים לך, אך אין פירוט על סטאק ספציפי ודרישות DevOps/K8s עמוקות שלא בטוח שיש לך.",
+    "score_breakdown": [
+      "שנים לא צוינו +5",
+      "סטאק תואם +15",
+      "חסר כחובה: Kubernetes -6",
+      "עבודה עם כלי בינה מלאכותית +3"
+    ],
+    "posted": "",
+    "job_id": "f49b97116971e07c"
+  },
+  {
+    "company": "Earnix",
+    "title": "Junior Automation and Frontend  Developer - Maternity Leave Replacement (6 months)",
+    "referral_contact": "LinkedIn",
+    "referral_type": "LinkedIn",
+    "location": "Ramat Gan",
+    "url": "https://www.linkedin.com/jobs/view/4475375451/",
+    "experience": "1+ years",
+    "discovered_at": "2026-12-07T17:28:35.796840",
+    "source": "linkedin",
+    "match_score": 83,
+    "match_reason": "יש לך ניסיון מתאים ב-React ו-TypeScript וגם בכלי AI, וזה תפקיד ג'וניורי זמני שמתאים לרמת הניסיון שלך.",
+    "score_breakdown": [
+      "דורש 1 שנים +10",
+      "סטאק תואם +15",
+      "עבודה עם כלי בינה מלאכותית +3",
+      "סיכוי גבוה לזימון +5"
+    ],
+    "posted": "2026-12-06",
+    "job_id": "8ad4eda8c5b3bcad"
+  },
+  {
+    "company": "Navan",
+    "title": "Backend Engineer - AI Solutions",
+    "referral_contact": "LinkedIn",
+    "referral_type": "LinkedIn",
+    "location": "Tel Aviv",
+    "url": "https://www.linkedin.com/jobs/view/4204803730/",
+    "experience": "2+ years backend",
+    "discovered_at": "2026-12-07T17:29:28.214367",
+    "source": "linkedin",
+    "match_score": 75,
+    "match_reason": "יש לך רקע חזק בבק-אנד (Node/Python) ועניין ב-AI, אך חסר לך ניסיון מעשי עם פלטפורמות AI/ML ו-vector databases.",
+    "score_breakdown": [
+      "דורש 2 שנים +10",
+      "סטאק תואם +15",
+      "חסר כחובה: AI/ML platforms (OpenAI/HuggingFace), vector databases/embeddings -12",
+      "בונה מוצר בינה מלאכותית +12"
+    ],
+    "posted": "2026-12-07",
+    "job_id": "4f1c8afe06ffcd23"
   }
 ]
