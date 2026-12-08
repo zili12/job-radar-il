@@ -692,5 +692,49 @@
     ],
     "posted": "2026-12-07",
     "job_id": "459a9499989d9544"
+  },
+  {
+    "company": "Daylight",
+    "title": "AI Engineer, CTO Office",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Tel Aviv",
+    "url": "https://job-boards.greenhouse.io/daylightsecurity/jobs/4526535009",
+    "experience": "לא מצוין מספר שנות ניסיון, אך נדרשת בעלות ובגרות גבוהה",
+    "discovered_at": "2026-12-08T18:12:16.333020",
+    "source": "career_page",
+    "match_score": 62,
+    "match_reason": "יש לך רקע בעבודה עם כלי AI ו-Node/Python, אך התפקיד דורש בגרות ובעלות עצמאית על מוצרי AI פנים-ארגוניים שמתאימה למפתח מנוסה יותר.",
+    "score_breakdown": [
+      "שנים לא צוינו +5",
+      "סטאק תואם חלקית +5",
+      "בונה מוצר בינה מלאכותית +12",
+      "סיכוי נמוך לזימון -10"
+    ],
+    "posted": "",
+    "job_id": "d93fe4f18488799a"
+  },
+  {
+    "company": "Moveo Group",
+    "title": "Software Engineer (Mid Level)",
+    "referral_contact": "LinkedIn",
+    "referral_type": "LinkedIn",
+    "location": "Tel Aviv-Yafo",
+    "url": "https://www.linkedin.com/jobs/view/4497404919/",
+    "experience": "3-5 שנות ניסוח נדרשות",
+    "discovered_at": "2026-12-08T18:12:16.333112",
+    "source": "linkedin",
+    "match_score": 60,
+    "match_reason": "הסטאק שלך (Node/Python/React) מתאים מאוד, אך התפקיד דורש 3-5 שנות ניסיון וניסיון מוכח בהעלאת מערכות LLM/RAG לפרודקשן וחניכת מפתחים, שאין לך.",
+    "score_breakdown": [
+      "דורש 3 שנים +0",
+      "סטאק תואם +15",
+      "חסר כחובה: ניסיון בהעלאת LLM agents/RAG לפרודקשן, ניתוב/חניכת מפתחים -12",
+      "פול סטאק בתיאור +5",
+      "בונה מוצר בינה מלאכותית +12",
+      "סיכוי נמוך לזימון -10"
+    ],
+    "posted": "2026-12-08",
+    "job_id": "b7d14e0a4b5b6589"
   }
 ]
