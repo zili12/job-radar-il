@@ -736,5 +736,47 @@
     ],
     "posted": "2026-12-08",
     "job_id": "b7d14e0a4b5b6589"
+  },
+  {
+    "company": "NetApp",
+    "title": "Junior UI Engineer",
+    "referral_contact": "LinkedIn",
+    "referral_type": "LinkedIn",
+    "location": "Tel Aviv",
+    "url": "https://www.linkedin.com/jobs/view/4500017628/",
+    "experience": "0-2 years",
+    "discovered_at": "2026-12-08T18:55:40.425034",
+    "source": "linkedin",
+    "match_score": 66,
+    "match_reason": "יש לך ניסיון מתאים ב-React ו-TypeScript, אך לתפקיד דרוש גם רקע עיצובי ב-Figma/UX שחסר לך.",
+    "score_breakdown": [
+      "דורש 0 שנים +10",
+      "סטאק תואם +15",
+      "חסר כחובה: Figma, UX design background -12",
+      "עבודה עם כלי בינה מלאכותית +3"
+    ],
+    "posted": "2026-12-08",
+    "job_id": "1acfb3e6209494d3"
+  },
+  {
+    "company": "NVIDIA",
+    "title": "Software Engineer - AI Solutions",
+    "referral_contact": "LinkedIn",
+    "referral_type": "LinkedIn",
+    "location": "Yokneam Ilit",
+    "url": "https://www.linkedin.com/jobs/view/4483270674/",
+    "experience": "3+ years",
+    "discovered_at": "2026-12-08T18:56:28.016786",
+    "source": "linkedin",
+    "match_score": 71,
+    "match_reason": "יש לך ניסיון חזק בפייתון אך חסר לך הניסיון הנדרש של 3+ שנים ועבודה מעשית עם LLM agents/RAG.",
+    "score_breakdown": [
+      "דורש 3 שנים +0",
+      "סטאק תואם +15",
+      "חסר כחובה: Hands-on LLM application development (agents/RAG) -6",
+      "בונה מוצר בינה מלאכותית +12"
+    ],
+    "posted": "2026-12-08",
+    "job_id": "32de2e3da88963fe"
   }
 ]
