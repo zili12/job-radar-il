@@ -778,5 +778,67 @@
     ],
     "posted": "2026-12-08",
     "job_id": "32de2e3da88963fe"
+  },
+  {
+    "company": "Jeen.ai",
+    "title": "Full Stack Engineer",
+    "referral_contact": "LinkedIn",
+    "referral_type": "LinkedIn",
+    "location": "Center District",
+    "url": "https://www.linkedin.com/jobs/view/4500286183/",
+    "experience": "2+ years",
+    "discovered_at": "2026-12-09T19:15:31.020288",
+    "source": "linkedin",
+    "match_score": 100,
+    "match_reason": "הסטאק שלך (React, TypeScript, Python, NestJS) ועניין ה-AI שלך מתאימים מצוין לתפקיד, גם אם יש לך קצת פחות מ-2 שנות הניסיון הנדרשות.",
+    "score_breakdown": [
+      "דורש 2 שנים +10",
+      "סטאק תואם +15",
+      "פול סטאק בכותרת +15",
+      "בונה מוצר בינה מלאכותית +12"
+    ],
+    "posted": "2026-12-09",
+    "job_id": "627741c2ec462179"
+  },
+  {
+    "company": "ERGO NEXT Insurance",
+    "title": "Frontend Engineer",
+    "referral_contact": "LinkedIn",
+    "referral_type": "LinkedIn",
+    "location": "Kfar Saba",
+    "url": "https://www.linkedin.com/jobs/view/4441117754/",
+    "experience": "2+ years",
+    "discovered_at": "2026-12-09T19:15:31.020357",
+    "source": "linkedin",
+    "match_score": 72,
+    "match_reason": "הניסיון שלך ב-React/Node ובכלי AI כמו Claude Code מתאים טוב לתפקיד, אבל חסרות לך כמעט שנה מה-2 שנות הניסיון הנדרשות וניסיון בבדיקות אוטומציה.",
+    "score_breakdown": [
+      "דורש 2 שנים +10",
+      "סטאק תואם +15",
+      "חסר כחובה: test automation -6",
+      "עבודה עם כלי בינה מלאכותית +3"
+    ],
+    "posted": "2026-12-09",
+    "job_id": "cb7484d14d08aedd"
+  },
+  {
+    "company": "GitLab",
+    "title": "Intermediate Backend Engineer",
+    "referral_contact": "LinkedIn",
+    "referral_type": "LinkedIn",
+    "location": "Israel (remote)",
+    "url": "https://www.linkedin.com/jobs/view/4500096531/",
+    "experience": "not explicitly stated, 'intermediate' level, flexible on specific language",
+    "discovered_at": "2026-12-09T19:17:18.700420",
+    "source": "linkedin",
+    "match_score": 73,
+    "match_reason": "הסטאק הטכנולוגי גמיש ומתאים לך (Node/Python כ'שפת בק-אנד מודרנית'), אבל זו משרת Backend עצמאית ללא Vue/React והניסיון שלך קצר יחסית לרמת 'Intermediate'.",
+    "score_breakdown": [
+      "שנים לא צוינו +5",
+      "סטאק תואם +15",
+      "עבודה עם כלי בינה מלאכותית +3"
+    ],
+    "posted": "2026-12-09",
+    "job_id": "82e801c44ac6e22b"
   }
 ]
