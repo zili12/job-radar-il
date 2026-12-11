@@ -840,5 +840,68 @@
     ],
     "posted": "2026-12-09",
     "job_id": "82e801c44ac6e22b"
+  },
+  {
+    "company": "recruitricks",
+    "title": "Full Stack Developer | AI-Driven Product",
+    "referral_contact": "LinkedIn",
+    "referral_type": "LinkedIn",
+    "location": "Tel Aviv",
+    "url": "https://www.linkedin.com/jobs/view/4500653148/",
+    "experience": "3+ years",
+    "discovered_at": "2026-12-11T01:48:23.391426",
+    "source": "linkedin",
+    "match_score": 86,
+    "match_reason": "הסטאק (React, TypeScript, Node, PostgreSQL) תואם למה שאתה עובד איתו והמוצר מבוסס AI, אבל נדרשות 3 שנות ניסיון ויש לך כשנה וחצי.",
+    "score_breakdown": [
+      "דורש 3 שנים +0",
+      "סטאק תואם +15",
+      "חסר כחובה: booking/scheduling systems -6",
+      "פול סטאק בכותרת +15",
+      "בונה מוצר בינה מלאכותית +12"
+    ],
+    "posted": "2026-12-10",
+    "job_id": "333d02be64419e21"
+  },
+  {
+    "company": "Workday",
+    "title": "Backend Engineer - AI Team - Paradox",
+    "referral_contact": "LinkedIn",
+    "referral_type": "LinkedIn",
+    "location": "Tel Aviv",
+    "url": "https://www.linkedin.com/jobs/view/4489778764/",
+    "experience": "3+ years",
+    "discovered_at": "2026-12-11T01:48:32.118502",
+    "source": "linkedin",
+    "match_score": 61,
+    "match_reason": "יש לך Python, AWS ובקאנד שמתאימים לתפקיד, אבל חסר לך ניסיון מוכח בפיתוח מוצרי LLM (Agents, RAG) בפרודקשן, והדרישה היא ל-3 שנים ואתה עם כשנה וחצי.",
+    "score_breakdown": [
+      "דורש 3 שנים +0",
+      "סטאק תואם +15",
+      "חסר כחובה: Production LLM products (Agents, RAG) -6",
+      "בונה מוצר בינה מלאכותית +12",
+      "סיכוי נמוך לזימון -10"
+    ],
+    "posted": "2026-12-10",
+    "job_id": "c4daa13c2284c4a9"
+  },
+  {
+    "company": "Mobileye",
+    "title": "Experienced Software Engineer - Data Systems & Tools",
+    "referral_contact": "LinkedIn",
+    "referral_type": "LinkedIn",
+    "location": "Ramat Gan",
+    "url": "https://www.linkedin.com/jobs/view/4463816763/",
+    "experience": "3+ years",
+    "discovered_at": "2026-12-11T01:48:39.980321",
+    "source": "linkedin",
+    "match_score": 65,
+    "match_reason": "יש לך Python, Backend ו-Docker שמתאימים לתפקיד, אבל נדרשות 3+ שנות ניסיון ואתה קצת מתחת לזה.",
+    "score_breakdown": [
+      "דורש 3 שנים +0",
+      "סטאק תואם +15"
+    ],
+    "posted": "2026-12-10",
+    "job_id": "a1211dcc4741cac7"
   }
 ]
