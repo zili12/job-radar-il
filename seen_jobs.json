@@ -923,5 +923,27 @@
     ],
     "posted": "2026-12-11",
     "job_id": "39aa29e17aa72ba5"
+  },
+  {
+    "company": "Earnix",
+    "title": "Full-Stack Developer  - Maternity Leave Replacement (8 months)",
+    "referral_contact": "LinkedIn",
+    "referral_type": "LinkedIn",
+    "location": "Ramat Gan",
+    "url": "https://www.linkedin.com/jobs/view/4484706316/",
+    "experience": "1-2 years",
+    "discovered_at": "2026-12-11T23:18:06.598926",
+    "source": "linkedin",
+    "match_score": 98,
+    "match_reason": "יש לך ניסיון של שנה וחצי ב-Python ו-React, עבודה יומיומית עם Claude Code ו-Cursor, ותואר במדעי המחשב, ולכן אתה מתאים מאוד; זו רק משרה זמנית של 8 חודשים.",
+    "score_breakdown": [
+      "דורש 1 שנים +10",
+      "סטאק תואם +15",
+      "פול סטאק בכותרת +15",
+      "עבודה עם כלי בינה מלאכותית +3",
+      "סיכוי גבוה לזימון +5"
+    ],
+    "posted": "2026-12-11",
+    "job_id": "90c701f9858868ed"
   }
 ]
