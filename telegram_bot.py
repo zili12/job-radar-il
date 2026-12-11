@@ -128,6 +128,11 @@ def collect_feedback(state):
     """Reads button presses / replies since the last run and appends them to feedback.jsonl."""
     if not enabled():
         return 0
+    import tracker
+    if tracker.enabled():
+        # The Google Sheet's script reads Telegram every minute. Two readers would steal each other's updates.
+        print("[*] Telegram buttons are handled by the Google Sheet script")
+        return 0
     my_chat = str(_env("TELEGRAM_CHAT_ID"))
     offset = state.get("telegram_offset")
     payload = {"timeout": 0, "allowed_updates": ["callback_query", "message"]}
