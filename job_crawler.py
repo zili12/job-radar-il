@@ -1048,11 +1048,12 @@ def main():
     seen_hashes |= set(evaluated.keys())
     notify_this_run = []
     borderline_this_run = []
+    descriptions = {}  # job_id -> job text, for the Google Sheet (not saved in the repo)
     state = load_json(STATE_FILE, {})
     backfill = not state.get("backfill_done", False)
     try:
         import telegram_bot
-        telegram_bot.collect_feedback(state, fetch_job_details)
+        telegram_bot.collect_feedback(state)
         save_json(STATE_FILE, state)
     except Exception as exc:
         print(f"[!] Telegram feedback step failed: {exc}")
@@ -1248,6 +1249,7 @@ def main():
                                 "posted": job.get("posted", ""),
                                 "job_id": h,
                             })
+                            descriptions[h] = job.get("requirements_text", "")
                     elif ev and ev.get("approved"):
                         location = ev.get("detected_city") or TARGET_LOCATION
                         exp_sum = ev.get("experience_summary") or default_exp_label
@@ -1270,6 +1272,7 @@ def main():
                         }
                         confirmed_new_jobs.append(entry)
                         notify_this_run.append(entry)
+                        descriptions[h] = job.get("requirements_text", "")
                         seen_jobs.append(entry)
                         seen_hashes.add(h)
                         print(f"  [✓] APPROVED: {job['company']} - {job['title']} [{location}] -> [Referral: {entry['referral_contact']}]")
@@ -1297,6 +1300,12 @@ def main():
         notify_new_jobs(notify_this_run, borderline_this_run)
     except Exception as exc:
         print(f"[!] Notification step failed: {exc}")
+    try:
+        import tracker
+        tracker.register_sent(state, notify_this_run, borderline_this_run, descriptions)
+        save_json(STATE_FILE, state)
+    except Exception as exc:
+        print(f"[!] Sheet register step failed: {exc}")
     export_to_excel(confirmed_new_jobs, failed_companies, OUTPUT_EXCEL)
 
     if os.path.exists(CHECKPOINT_FILE):
