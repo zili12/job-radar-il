@@ -903,5 +903,25 @@
     ],
     "posted": "2026-12-10",
     "job_id": "a1211dcc4741cac7"
+  },
+  {
+    "company": "Genesys",
+    "title": "Software Engineer",
+    "referral_contact": "LinkedIn",
+    "referral_type": "LinkedIn",
+    "location": "Tel Aviv",
+    "url": "https://www.linkedin.com/jobs/view/4492196031/",
+    "experience": "2+ years",
+    "discovered_at": "2026-12-11T22:16:31.033956",
+    "source": "linkedin",
+    "match_score": 77,
+    "match_reason": "יש לך בערך שנה וחצי ניסיון מול 2+ שנים, ניסיון בבקאנד, AWS ועבודה עם Claude Code, אבל לא צוינה שפה ברורה ואין לך ניסיון במערכות בסקייל גבוה.",
+    "score_breakdown": [
+      "דורש 2 שנים +10",
+      "סטאק תואם חלקית +5",
+      "בונה מוצר בינה מלאכותית +12"
+    ],
+    "posted": "2026-12-11",
+    "job_id": "39aa29e17aa72ba5"
   }
 ]
