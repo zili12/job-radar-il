@@ -945,5 +945,27 @@
     ],
     "posted": "2026-12-11",
     "job_id": "90c701f9858868ed"
+  },
+  {
+    "company": "Stealth Startup",
+    "title": "Founding Backend Engineer",
+    "referral_contact": "LinkedIn",
+    "referral_type": "LinkedIn",
+    "location": "Tel Aviv",
+    "url": "https://www.linkedin.com/jobs/view/4500576209/",
+    "experience": "Strong backend experience, hands-on cybersecurity is a must",
+    "discovered_at": "2026-12-12T20:59:27.874217",
+    "source": "linkedin",
+    "match_score": 60,
+    "match_reason": "הסטאק (Node/Python) מתאים לך, אבל חסר לך ניסיון מעשי בסייבר שנדרש כחובה, והתפקיד מכוון לבכירים יותר.",
+    "score_breakdown": [
+      "שנים לא צוינו +5",
+      "סטאק תואם +15",
+      "חסר כחובה: cybersecurity experience, distributed systems -12",
+      "בונה מוצר בינה מלאכותית +12",
+      "סיכוי נמוך לזימון -10"
+    ],
+    "posted": "2026-12-12",
+    "job_id": "cc296095dc88c815"
   }
 ]
