@@ -1070,5 +1070,24 @@
     ],
     "posted": "2026-12-13",
     "job_id": "d91fc093ee9a8c82"
+  },
+  {
+    "company": "Gotfriends",
+    "title": "Frontend Engineer",
+    "referral_contact": "LinkedIn",
+    "referral_type": "LinkedIn",
+    "location": "Tel Aviv",
+    "url": "https://www.linkedin.com/jobs/view/4499599371/",
+    "experience": "3 years in frontend development",
+    "discovered_at": "2026-12-13T21:21:24.550806",
+    "source": "linkedin",
+    "match_score": 65,
+    "match_reason": "הסטאק (React ו-TypeScript) מתאים לך בדיוק, אבל נדרשות 3 שנות ניסיון בפרונטנד ויש לך כ-1.5 שנים, וזה תפקיד פרונטנד בלבד.",
+    "score_breakdown": [
+      "דורש 3 שנים +0",
+      "סטאק תואם +15"
+    ],
+    "posted": "2026-12-13",
+    "job_id": "2cb71bfc70f1720f"
   }
 ]
