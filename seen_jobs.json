@@ -1089,5 +1089,47 @@
     ],
     "posted": "2026-12-13",
     "job_id": "2cb71bfc70f1720f"
+  },
+  {
+    "company": "AppsFlyer",
+    "title": "Software Engineer (Agent Hub)",
+    "referral_contact": "LinkedIn",
+    "referral_type": "LinkedIn",
+    "location": "Herzliya",
+    "url": "https://www.linkedin.com/jobs/view/4493509127/",
+    "experience": "3-5 years",
+    "discovered_at": "2026-12-15T01:26:47.400853",
+    "source": "linkedin",
+    "match_score": 65,
+    "match_reason": "יש לך Python, AWS, ניסיון עם Claude Code ו-MCP והתפקיד בונה סוכני AI, אבל חסרות לך שנות הניסיון ועבודה עם מערכות מבוזרות.",
+    "score_breakdown": [
+      "דורש 3 שנים +0",
+      "סטאק תואם +15",
+      "חסר כחובה: microservices at scale, distributed systems -12",
+      "בונה מוצר בינה מלאכותית +12"
+    ],
+    "posted": "2026-12-14",
+    "job_id": "6e2cf5a5d61ec3a0"
+  },
+  {
+    "company": "Variant",
+    "title": "AI Engineer",
+    "referral_contact": "LinkedIn",
+    "referral_type": "LinkedIn",
+    "location": "Tel Aviv",
+    "url": "https://www.linkedin.com/jobs/view/4501233634/",
+    "experience": "2+ years in AI engineering",
+    "discovered_at": "2026-12-15T01:26:55.930694",
+    "source": "linkedin",
+    "match_score": 75,
+    "match_reason": "יש לך רקע הנדסי חזק, עבודה יומיומית עם Claude Code ו-MCP וניסיון בפיתוח Python/TypeScript, אבל חסר לך ניסיון מוכח בבניית סוכני LLM בפרודקשן.",
+    "score_breakdown": [
+      "דורש 2 שנים +10",
+      "סטאק תואם +15",
+      "חסר כחובה: Prompt/context engineering in production, AI evaluation frameworks -12",
+      "בונה מוצר בינה מלאכותית +12"
+    ],
+    "posted": "2026-12-14",
+    "job_id": "83dc382f05911ed3"
   }
 ]
