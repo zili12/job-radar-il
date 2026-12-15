@@ -6,7 +6,14 @@ on:
     - cron: '30 5-20 * * *'
     # Full scan (also JS-heavy career sites): 3 times a day, ~08:00 / 14:00 / 19:00 Israel time
     - cron: '0 6,12,17 * * *'
-  workflow_dispatch: # Allows manual run at any time from GitHub UI
+  # Manual runs, and the Google Sheet script's runs every 15 minutes (see tracker_apps_script.gs)
+  workflow_dispatch:
+    inputs:
+      scan_mode:
+        description: "fast (no headless browser) or full"
+        type: choice
+        options: [full, fast]
+        default: full
 
 permissions:
   contents: write
@@ -20,7 +27,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
-      SCAN_MODE: ${{ (github.event_name == 'workflow_dispatch' || github.event.schedule == '0 6,12,17 * * *') && 'full' || 'fast' }}
+      SCAN_MODE: ${{ inputs.scan_mode || (github.event.schedule == '0 6,12,17 * * *' && 'full' || 'fast') }}
 
     steps:
       - name: Checkout Repository
@@ -73,6 +80,8 @@ jobs:
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TRACKER_URL: ${{ secrets.TRACKER_URL }}
+          TRACKER_TOKEN: ${{ secrets.TRACKER_TOKEN }}
         run: |
           python job_crawler.py
 

@@ -18,7 +18,9 @@ trap 'rmdir "$LOCK"' EXIT
 kc() { security find-generic-password -s job-radar-il -a "$1" -w 2>/dev/null; }
 TELEGRAM_BOT_TOKEN="$(kc TELEGRAM_BOT_TOKEN)"
 TELEGRAM_CHAT_ID="$(kc TELEGRAM_CHAT_ID)"
-export TELEGRAM_BOT_TOKEN TELEGRAM_CHAT_ID
+TRACKER_URL="$(kc TRACKER_URL)"
+TRACKER_TOKEN="$(kc TRACKER_TOKEN)"
+export TELEGRAM_BOT_TOKEN TELEGRAM_CHAT_ID TRACKER_URL TRACKER_TOKEN
 if [ -z "$TELEGRAM_BOT_TOKEN" ] || [ -z "$TELEGRAM_CHAT_ID" ]; then
   echo "$(date '+%F %T') Telegram secrets missing in Keychain"
   exit 1
