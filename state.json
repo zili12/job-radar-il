@@ -1,4 +1,6 @@
 {
   "telegram_offset": 569319780,
-  "backfill_done": true
+  "backfill_done": true,
+  "tracker_backfilled": true,
+  "tracker_pending": []
 }
