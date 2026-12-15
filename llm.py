@@ -55,6 +55,22 @@ def _extract_json(text):
 
 # --- Claude Code (subscription) ---
 
+def _cli_error(proc):
+    """Pull the readable reason out of a failed `claude -p --output-format json` run.
+
+    On failure the CLI still prints its JSON envelope; the reason sits in
+    `result` (and `api_error_status`), past the first few hundred characters.
+    """
+    try:
+        outer = json.loads(proc.stdout)
+        parts = [f"exit {proc.returncode}", str(outer.get("subtype") or ""),
+                 f"api status {outer.get('api_error_status')}" if outer.get("api_error_status") else "",
+                 str(outer.get("result") or "")]
+        return " | ".join(p for p in parts if p)[:300]
+    except (json.JSONDecodeError, TypeError, AttributeError):
+        return f"exit {proc.returncode}: {(proc.stderr or proc.stdout)[:300]}"
+
+
 def _claude(prompt, timeout):
     exe = shutil.which("claude")
     if not exe:
@@ -71,7 +87,7 @@ def _claude(prompt, timeout):
                 if outer.get("is_error"):
                     raise RuntimeError(str(outer.get("result", ""))[:300])
                 return outer.get("result", "")
-            last_err = (proc.stderr or proc.stdout)[:300]
+            last_err = _cli_error(proc)
         except (subprocess.TimeoutExpired, json.JSONDecodeError, RuntimeError) as exc:
             last_err = str(exc)
         print(f"    [!] Claude call failed ({attempt}/3): {last_err}")
