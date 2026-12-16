@@ -1131,5 +1131,89 @@
     ],
     "posted": "2026-12-14",
     "job_id": "83dc382f05911ed3"
+  },
+  {
+    "company": "Logica-it",
+    "title": "מפתח/ת אינטגרציות שכר",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Tel Aviv",
+    "url": "https://logica-it.com/jobs/22148274/",
+    "experience": "3+ שנים",
+    "discovered_at": "2026-12-16T05:09:41.178428",
+    "source": "career_page",
+    "match_score": 60,
+    "match_reason": "יש לך תואר במדעי המחשב וניסיון Full Stack, אבל נדרשות 3 שנות ניסיון ולך יש כשנה וחצי, וגם המחסנית הטכנולוגית לא מצוינת.",
+    "score_breakdown": [
+      "דורש 3 שנים +0",
+      "סטאק תואם חלקית +5",
+      "פול סטאק בתיאור +5"
+    ],
+    "posted": "",
+    "job_id": "d2af55df70304bc1"
+  },
+  {
+    "company": "CodeValue",
+    "title": "Full Stack Shopify Developer",
+    "referral_contact": "LinkedIn",
+    "referral_type": "LinkedIn",
+    "location": "Herzliya",
+    "url": "https://www.linkedin.com/jobs/view/4502637211/",
+    "experience": "2-3 שנים",
+    "discovered_at": "2026-12-16T05:09:41.178545",
+    "source": "linkedin",
+    "match_score": 84,
+    "match_reason": "Node.js ו-React תואמים לניסיון שלך והמשרה מוגדרת Entry level, אבל חסר לך ניסיון חובה ב-Shopify וחסרה לך כחצי שנה בניסיון.",
+    "score_breakdown": [
+      "דורש 2 שנים +10",
+      "סטאק תואם +15",
+      "חסר כחובה: Shopify -6",
+      "פול סטאק בכותרת +15"
+    ],
+    "posted": "2026-12-15",
+    "job_id": "5596cab3fda3a8a6"
+  },
+  {
+    "company": "BeeComm",
+    "title": "Junior Full Stack Developer",
+    "referral_contact": "LinkedIn",
+    "referral_type": "LinkedIn",
+    "location": "Tel Aviv",
+    "url": "https://www.linkedin.com/jobs/view/4500708015/",
+    "experience": "No experience required (junior)",
+    "discovered_at": "2026-12-16T05:09:49.487589",
+    "source": "linkedin",
+    "match_score": 93,
+    "match_reason": "יש לך התאמה מלאה: React, Node.js, TypeScript, AWS, Claude Code ותואר במדעי המחשב, והמשרה מתאימה לג'וניורים.",
+    "score_breakdown": [
+      "שנים לא צוינו +5",
+      "סטאק תואם +15",
+      "פול סטאק בכותרת +15",
+      "עבודה עם כלי בינה מלאכותית +3",
+      "סיכוי גבוה לזימון +5"
+    ],
+    "posted": "2026-12-15",
+    "job_id": "6f3246d370e285a0"
+  },
+  {
+    "company": "BeyondTrust",
+    "title": "Software Development Engineer",
+    "referral_contact": "LinkedIn",
+    "referral_type": "LinkedIn",
+    "location": "Tel Aviv",
+    "url": "https://www.linkedin.com/jobs/view/4493687157/",
+    "experience": "2+ years cloud-based systems",
+    "discovered_at": "2026-12-16T05:09:49.487706",
+    "source": "linkedin",
+    "match_score": 68,
+    "match_reason": "יש לך Node.js, TypeScript, NestJS ו-AWS שמתאימים לסטאק, אבל חסר לך קצת ניסיון (2+ שנים) בארכיטקטורת מיקרו-שירותים.",
+    "score_breakdown": [
+      "דורש 2 שנים +10",
+      "סטאק תואם +15",
+      "חסר כחובה: Microservices architecture, Monitoring and alerting -12",
+      "פול סטאק בתיאור +5"
+    ],
+    "posted": "2026-12-15",
+    "job_id": "4407f3267bb4dd7b"
   }
 ]
