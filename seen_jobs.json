@@ -1323,5 +1323,26 @@
     ],
     "posted": "",
     "job_id": "5fb484dae79020b7"
+  },
+  {
+    "company": "Check Point Software",
+    "title": "Full Stack Developer - Data Loss Prevention Cloud Service",
+    "referral_contact": "LinkedIn",
+    "referral_type": "LinkedIn",
+    "location": "Tel Aviv",
+    "url": "https://www.linkedin.com/jobs/view/4503095930/",
+    "experience": "3+ years",
+    "discovered_at": "2026-12-16T14:51:44.427590",
+    "source": "linkedin",
+    "match_score": 92,
+    "match_reason": "יש לך ניסיון ב-Node/Python, Vue/React, Docker ו-AWS וגם עבודה עם כלי AI, אבל המשרה דורשת 3+ שנות ניסיון ויש לך כ-1.5.",
+    "score_breakdown": [
+      "דורש 3 שנים +0",
+      "סטאק תואם +15",
+      "פול סטאק בכותרת +15",
+      "בונה מוצר בינה מלאכותית +12"
+    ],
+    "posted": "2026-12-16",
+    "job_id": "ff9235344a9ca6b1"
   }
 ]
