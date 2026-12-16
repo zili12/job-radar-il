@@ -55,7 +55,8 @@ const STATUSES = ['הוגש', 'בבדיקה', 'ראיון טלפוני', 'ראי
 const CLOSED_STATUSES = ['הצעה', 'נדחיתי', 'ויתרתי', 'המשרה ירדה'];
 const VIA = {direct: 'ישירות באתר החברה', linkedin: 'דרך לינקדאין', friend: 'חבר או מכיר', agency: 'חברת השמה', other: 'אחר'};
 const VIA_NEEDS_NAME = ['friend', 'agency', 'other'];
-const VERDICTS = {good: '👍 מתאים', bad: '👎 לא מתאים', applied: '✅ הגשתי'};
+const VERDICTS = {good: '👍 מתאים', bad: '👎 לא מתאים', applied: '✅ הגשתי', closed: '🚫 נסגרה'};
+const CLOSED_WORDS = ['נסגרה', 'סגורה', 'נסגר', 'סגור'];
 const TAG = /\b(via|cv|note)-([0-9a-zA-Z]{6,24})\b/;
 const RLM = '‏';
 
@@ -316,7 +317,12 @@ function handle_(u, chat) {
   if (tag) return onAnswer_(tag[1], tag[2], text);
   const link = /https?:\/\/\S+/.exec(text);
   if (link && !replied.message_id) return onManualLink_(link[0]);
-  logFeedback_(jobIdFromMarkup_(replied), 'comment', text);
+  const repliedId = jobIdFromMarkup_(replied);
+  if (repliedId && CLOSED_WORDS.indexOf(text.replace(/[.!]/g, '')) >= 0) {
+    markClosed_(repliedId);
+    return send_(RLM + '🚫 סומנה כסגורה בגיליון.');
+  }
+  logFeedback_(repliedId, 'comment', text);
   send_(RLM + '📝 נרשם כהערה.');
 }
 
@@ -325,6 +331,7 @@ function help_() {
     RLM + 'מה אפשר לעשות כאן:',
     RLM + '✅ ללחוץ "הגשתי" על משרה, והיא נרשמת בגיליון.',
     RLM + '🔗 לשלוח קישור למשרה שמצאת לבד, והיא נרשמת כהגשה.',
+    RLM + '🚫 ללחוץ "נסגרה" על משרה שכבר אי אפשר להגיש אליה. בהודעות ישנות: להשיב עליהן במילה נסגרה.',
     RLM + '📎 לשלוח קובץ קורות חיים בתשובה לשאלה, והוא נשמר בדרייב.',
     RLM + '📊 הגיליון: ' + SpreadsheetApp.getActiveSpreadsheet().getUrl(),
   ].join('\n');
@@ -347,6 +354,11 @@ function onButton_(parts, msg) {
     setFields_(SENT, id, {feedback: VERDICTS[a]});
     editButtons_(msg, [[{text: 'נרשם: ' + VERDICTS[a], callback_data: 'fb:noop:0'},
                         {text: VERDICTS.applied, callback_data: 'fb:applied:' + id}]]);
+    return;
+  }
+  if (kind === 'fb' && a === 'closed') {
+    markClosed_(id);
+    editButtons_(msg, [[{text: 'נרשם: ' + VERDICTS.closed, callback_data: 'fb:noop:0'}]]);
     return;
   }
   if (kind === 'fb' && a === 'applied') {
@@ -458,6 +470,12 @@ function cvFolder_() {
   const folder = DriveApp.createFolder(CV_FOLDER_NAME);
   p.setProperty('CV_FOLDER_ID', folder.getId());
   return folder;
+}
+
+/** The job can no longer be applied to: noted in the sent tab and the feedback log, not as a bad fit. */
+function markClosed_(id) {
+  logFeedback_(id, 'closed', '');
+  setFields_(SENT, id, {feedback: VERDICTS.closed});
 }
 
 function logFeedback_(jobId, verdict, comment, job) {

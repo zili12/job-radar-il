@@ -22,7 +22,7 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 FEEDBACK_FILE = os.path.join(BASE_DIR, "feedback.jsonl")
 RLM = "‏"
 
-VERDICT_LABELS = {"good": "👍 מתאים", "bad": "👎 לא מתאים", "applied": "✅ הגשתי"}
+VERDICT_LABELS = {"good": "👍 מתאים", "bad": "👎 לא מתאים", "applied": "✅ הגשתי", "closed": "🚫 נסגרה"}
 
 
 def _env(name):
@@ -83,6 +83,8 @@ def _buttons(job_id):
         {"text": VERDICT_LABELS["good"], "callback_data": f"fb:good:{job_id}"},
         {"text": VERDICT_LABELS["bad"], "callback_data": f"fb:bad:{job_id}"},
         {"text": VERDICT_LABELS["applied"], "callback_data": f"fb:applied:{job_id}"},
+    ], [
+        {"text": VERDICT_LABELS["closed"], "callback_data": f"fb:closed:{job_id}"},
     ]]}
 
 
