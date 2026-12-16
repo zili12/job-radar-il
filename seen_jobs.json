@@ -1237,5 +1237,27 @@
     ],
     "posted": "2026-12-15",
     "job_id": "a08959fef103c526"
+  },
+  {
+    "company": "Moveo Group",
+    "title": "AI SDLC Engineer",
+    "referral_contact": "LinkedIn",
+    "referral_type": "LinkedIn",
+    "location": "Tel Aviv",
+    "url": "https://www.linkedin.com/jobs/view/4501156715/",
+    "experience": "3-5 years",
+    "discovered_at": "2026-12-16T11:36:34.616669",
+    "source": "linkedin",
+    "match_score": 64,
+    "match_reason": "הסטאק (Node/TypeScript/Python/React) וגם עבודה עם Claude Code ו-MCP מתאימים לך, וגם היכרות עם Moveo; חסר לך ניסיון מוכח של שליחת סוכני LLM ו-RAG לפרודקשן וגם כ-3 שנות ניסיון, כך שהסיכוי בינוני.",
+    "score_breakdown": [
+      "דורש 3 שנים +0",
+      "סטאק תואם +15",
+      "חסר כחובה: RAG in production, LLM agents in production, Mentoring/technical leadership -18",
+      "פול סטאק בתיאור +5",
+      "בונה מוצר בינה מלאכותית +12"
+    ],
+    "posted": "2026-12-16",
+    "job_id": "d1e71a21bf183fc9"
   }
 ]
