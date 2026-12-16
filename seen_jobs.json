@@ -1259,5 +1259,50 @@
     ],
     "posted": "2026-12-16",
     "job_id": "d1e71a21bf183fc9"
+  },
+  {
+    "company": "Yesod",
+    "title": "Full Stack & AI Developer",
+    "referral_contact": "LinkedIn",
+    "referral_type": "LinkedIn",
+    "location": "Ramat Gan",
+    "url": "https://www.linkedin.com/jobs/view/4503064798/",
+    "experience": "1-2 years",
+    "discovered_at": "2026-12-16T12:22:36.692988",
+    "source": "linkedin",
+    "match_score": 100,
+    "match_reason": "יש לך בדיוק את הסטאק (React, Node, TypeScript, Python) ואת הניסיון של 1-2 שנים, ובנוסף העבודה כוללת בניית פיצ'רי AI עם LLM; חסר לך רק ניסיון ב-Next.js.",
+    "score_breakdown": [
+      "דורש 1 שנים +10",
+      "סטאק תואם +15",
+      "חסר כחובה: Next.js -6",
+      "פול סטאק בכותרת +15",
+      "בונה מוצר בינה מלאכותית +12",
+      "סיכוי גבוה לזימון +5"
+    ],
+    "posted": "2026-12-16",
+    "job_id": "f9a9983896cb895c"
+  },
+  {
+    "company": "Thinkz",
+    "title": "Junior Full-Stack Engineer",
+    "referral_contact": "LinkedIn",
+    "referral_type": "LinkedIn",
+    "location": "Tel Aviv",
+    "url": "https://www.linkedin.com/jobs/view/4503079187/",
+    "experience": "1-3 years (entry level, no experience required)",
+    "discovered_at": "2026-12-16T12:22:36.693115",
+    "source": "linkedin",
+    "match_score": 100,
+    "match_reason": "יש לך ניסיון בפול-סטאק עם דגש על בקאנד, Node ו-Python, ובנייה עם כלי AI, והמשרה כוללת סוכני AI; לא חסר לך שום דרישת חובה.",
+    "score_breakdown": [
+      "דורש 1 שנים +10",
+      "סטאק תואם +15",
+      "פול סטאק בכותרת +15",
+      "בונה מוצר בינה מלאכותית +12",
+      "סיכוי גבוה לזימון +5"
+    ],
+    "posted": "2026-12-16",
+    "job_id": "33e0035842bca8bb"
   }
 ]
