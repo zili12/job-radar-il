@@ -179,6 +179,8 @@ function out_(obj) {
 function doGet() { return out_({ok: true, service: 'job-tracker'}); }
 
 function doPost(e) {
+  const k = (e && e.parameter || {}).k;
+  if (k) return onWebhook_(e, k);
   let body;
   try { body = JSON.parse(e.postData.contents); } catch (err) { return out_({ok: false, error: 'bad json'}); }
   if (!body.token || body.token !== props_().getProperty('TOKEN')) return out_({ok: false, error: 'auth'});
@@ -224,9 +226,60 @@ function send_(text, extra) {
     disable_web_page_preview: true}, extra || {}));
 }
 
+// Telegram pushes each update to the web app (doPost with ?k=TOKEN), so a press is
+// handled within seconds. Apps Script answers POSTs with a redirect, which Telegram
+// counts as a failure and may resend, so every update_id is handled only once.
+function onWebhook_(e, k) {
+  const p = props_();
+  if (!p.getProperty('TOKEN') || k !== p.getProperty('TOKEN')) return out_({ok: false});
+  let u;
+  try { u = JSON.parse(e.postData.contents); } catch (err) { return out_({ok: true}); }
+  if (!u || u.update_id == null) return out_({ok: true});
+  const cache = CacheService.getScriptCache();
+  const key = 'tg' + u.update_id;
+  if (cache.get(key)) return out_({ok: true});
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(25000)) return out_({ok: true});
+  try {
+    if (cache.get(key)) return out_({ok: true});
+    cache.put(key, '1', 21600);
+    try { handle_(u, String(p.getProperty('TG_CHAT'))); } catch (err) { console.error('update ' + u.update_id + ': ' + err); }
+  } finally {
+    lock.releaseLock();
+  }
+  return out_({ok: true});
+}
+
+// Run once from the editor, after deploying a new web-app version.
+function startWebhook() {
+  const p = props_();
+  // In the editor getUrl() gives the /dev address, so the live /exec address is kept
+  // in the WEBAPP_URL script property (Deploy > Manage deployments > Web app URL).
+  const url = p.getProperty('WEBAPP_URL') || ScriptApp.getService().getUrl();
+  if (!url || !/\/exec$/.test(url)) { Logger.log('Set the WEBAPP_URL script property to the web-app URL ending in /exec.'); return; }
+  const ok = tg_('setWebhook', {url: url + '?k=' + p.getProperty('TOKEN'),
+    allowed_updates: ['callback_query', 'message'], max_connections: 5});
+  if (!ok) { Logger.log('setWebhook failed; still checking every minute.'); return; }
+  p.setProperty('TG_WEBHOOK', '1');
+  Logger.log('Instant mode on. Presses now reach the sheet within seconds.');
+}
+
+// Back to checking Telegram every minute.
+function stopWebhook() {
+  tg_('deleteWebhook', {drop_pending_updates: false});
+  props_().deleteProperty('TG_WEBHOOK');
+  Logger.log('Instant mode off. Checking Telegram every minute again.');
+}
+
+function webhookInfo() {
+  const r = tg_('getWebhookInfo', {}) || {};
+  Logger.log('on=' + Boolean(r.url) + ' pending=' + r.pending_update_count + ' last_error=' + (r.last_error_message || '-'));
+}
+
 function poll() {
   const p = props_();
   if (!p.getProperty('TG_TOKEN') || !p.getProperty('TG_CHAT')) return;
+  if (p.getProperty('TG_WEBHOOK')) return;
   const lock = LockService.getScriptLock();
   if (!lock.tryLock(2000)) return;
   try {
@@ -353,7 +406,7 @@ function askCv_(id) {
 function done_(id) {
   const row = readRow_(APPS, id) || {};
   send_(RLM + '✅ ההגשה נשמרה: ' + (row.company || '') + ', ' + (row.via || '') + ', קורות חיים ' + (row.cv || '') +
-    '.\n' + RLM + 'רוצה להוסיף הערה? תענה על ההודעה הזו.\nnote-' + id);
+    '.\n\n' + RLM + '📝 רוצה להוסיף הערה? לחץ על "השב" בהודעה הזו וכתוב אותה כאן בטלגרם. לא חובה.\n' + RLM + 'קוד: note-' + id);
 }
 
 function onAnswer_(field, id, text) {
