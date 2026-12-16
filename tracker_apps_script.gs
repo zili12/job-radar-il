@@ -320,7 +320,9 @@ function handle_(u, chat) {
   const repliedId = jobIdFromMarkup_(replied);
   if (repliedId && CLOSED_WORDS.indexOf(text.replace(/[.!]/g, '')) >= 0) {
     markClosed_(repliedId);
-    return send_(RLM + '🚫 סומנה כסגורה בגיליון.');
+    if (deleteMessage_(replied)) { deleteMessage_(m); return; }
+    editButtons_(Object.assign({chat: m.chat}, replied), [[{text: 'נרשם: ' + VERDICTS.closed, callback_data: 'fb:noop:0'}]]);
+    return send_(RLM + '🚫 סומנה כסגורה בגיליון. ההודעה ישנה מדי למחיקה.');
   }
   logFeedback_(repliedId, 'comment', text);
   send_(RLM + '📝 נרשם כהערה.');
@@ -331,7 +333,7 @@ function help_() {
     RLM + 'מה אפשר לעשות כאן:',
     RLM + '✅ ללחוץ "הגשתי" על משרה, והיא נרשמת בגיליון.',
     RLM + '🔗 לשלוח קישור למשרה שמצאת לבד, והיא נרשמת כהגשה.',
-    RLM + '🚫 ללחוץ "נסגרה" על משרה שכבר אי אפשר להגיש אליה. בהודעות ישנות: להשיב עליהן במילה נסגרה.',
+    RLM + '🚫 ללחוץ "נסגרה" על משרה שכבר אי אפשר להגיש אליה. ההודעה נמחקת. בהודעות בלי הכפתור: להשיב עליהן במילה נסגרה.',
     RLM + '📎 לשלוח קובץ קורות חיים בתשובה לשאלה, והוא נשמר בדרייב.',
     RLM + '📊 הגיליון: ' + SpreadsheetApp.getActiveSpreadsheet().getUrl(),
   ].join('\n');
@@ -358,7 +360,8 @@ function onButton_(parts, msg) {
   }
   if (kind === 'fb' && a === 'closed') {
     markClosed_(id);
-    editButtons_(msg, [[{text: 'נרשם: ' + VERDICTS.closed, callback_data: 'fb:noop:0'}]]);
+    // Telegram lets a bot delete its own messages only for 48 hours; older ones keep a marker.
+    if (!deleteMessage_(msg)) editButtons_(msg, [[{text: 'נרשם: ' + VERDICTS.closed, callback_data: 'fb:noop:0'}]]);
     return;
   }
   if (kind === 'fb' && a === 'applied') {
@@ -394,6 +397,11 @@ function onButton_(parts, msg) {
     editButtons_(msg, [[{text: 'דילגת', callback_data: 'fb:noop:0'}]]);
     return done_(id);
   }
+}
+
+function deleteMessage_(msg) {
+  if (!msg || !msg.message_id) return false;
+  return Boolean(tg_('deleteMessage', {chat_id: props_().getProperty('TG_CHAT'), message_id: msg.message_id}));
 }
 
 function editButtons_(msg, keyboard) {
