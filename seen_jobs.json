@@ -1215,5 +1215,27 @@
     ],
     "posted": "2026-12-15",
     "job_id": "4407f3267bb4dd7b"
+  },
+  {
+    "company": "Meltwater",
+    "title": "Software Engineer",
+    "referral_contact": "LinkedIn",
+    "referral_type": "LinkedIn",
+    "location": "Haifa",
+    "url": "https://www.linkedin.com/jobs/view/4494092145/",
+    "experience": "3+ years",
+    "discovered_at": "2026-12-16T05:23:28.221767",
+    "source": "linkedin",
+    "match_score": 61,
+    "match_reason": "הסטאק (Node, TypeScript, React) והעבודה היומיומית עם סוכני AI מתאימים לך, אבל נדרשות 3 שנות ניסיון ויש לך רק כשנה וחצי, וחסר לך ניסיון עם Elasticsearch.",
+    "score_breakdown": [
+      "דורש 3 שנים +0",
+      "סטאק תואם +15",
+      "חסר כחובה: Elasticsearch, MySQL -12",
+      "פול סטאק בתיאור +5",
+      "עבודה עם כלי בינה מלאכותית +3"
+    ],
+    "posted": "2026-12-15",
+    "job_id": "a08959fef103c526"
   }
 ]
