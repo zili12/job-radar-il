@@ -1427,5 +1427,27 @@
     ],
     "posted": "",
     "job_id": "7d5a6898e2d4f605"
+  },
+  {
+    "company": "hms - Strategic Financial IT",
+    "title": "Full Stack Engineer",
+    "referral_contact": "LinkedIn",
+    "referral_type": "LinkedIn",
+    "location": "Kfar Saba",
+    "url": "https://www.linkedin.com/jobs/view/4501688776/",
+    "experience": "1+ year",
+    "discovered_at": "2026-12-17T14:39:33.656895",
+    "source": "linkedin",
+    "match_score": 79,
+    "match_reason": "יש לך שנה וחצי של ניסיון Full Stack ושליטה ב-JavaScript, HTML ו-CSS, אבל חסר לך ניסיון בפלטפורמת OutSystems (low-code), שהיא עיקר התפקיד, אם כי המשרה מיועדת לרמת Entry ומציעה לימוד.",
+    "score_breakdown": [
+      "דורש 1 שנים +10",
+      "סטאק תואם חלקית +5",
+      "חסר כחובה: OutSystems -6",
+      "פול סטאק בכותרת +15",
+      "סיכוי גבוה לזימון +5"
+    ],
+    "posted": "2026-12-17",
+    "job_id": "0519086509fa99ea"
   }
 ]
