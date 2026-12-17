@@ -1449,5 +1449,27 @@
     ],
     "posted": "2026-12-17",
     "job_id": "0519086509fa99ea"
+  },
+  {
+    "company": "MemoApp",
+    "title": "Full-Stack AI Developer & Tech Partner",
+    "referral_contact": "LinkedIn",
+    "referral_type": "LinkedIn",
+    "location": "Israel",
+    "url": "https://www.linkedin.com/jobs/view/4503704974/",
+    "experience": "not stated (end-to-end AI product experience)",
+    "discovered_at": "2026-12-17T16:38:14.664263",
+    "source": "linkedin",
+    "match_score": 85,
+    "match_reason": "התפקיד Full-Stack עם Python/Node/TypeScript ובניית סוכני AI במוצר מתאים לך, אבל חסר לך ניסיון מוכח בבניית מוצר AI מלא ובמסגרות multi-agent כמו LangGraph, וההצעה היא שותפות/פרילנס עם שכר לא מובטח.",
+    "score_breakdown": [
+      "שנים לא צוינו +5",
+      "סטאק תואם +15",
+      "חסר כחובה: LangGraph/CrewAI/AutoGen, WebRTC -12",
+      "פול סטאק בכותרת +15",
+      "בונה מוצר בינה מלאכותית +12"
+    ],
+    "posted": "2026-12-17",
+    "job_id": "569ee23eb8540f96"
   }
 ]
