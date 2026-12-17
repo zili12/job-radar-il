@@ -1471,5 +1471,26 @@
     ],
     "posted": "2026-12-17",
     "job_id": "569ee23eb8540f96"
+  },
+  {
+    "company": "Stealth Startup",
+    "title": "AI Software Engineer - AI Transformation Projects",
+    "referral_contact": "LinkedIn",
+    "referral_type": "LinkedIn",
+    "location": "Tel Aviv",
+    "url": "https://www.linkedin.com/jobs/view/4503730447/",
+    "experience": "2+ years",
+    "discovered_at": "2026-12-17T17:10:39.279730",
+    "source": "linkedin",
+    "match_score": 92,
+    "match_reason": "יש לך Python ו-TypeScript, ניסיון ב-Backend/Full-Stack והתעניינות ב-LLM, אבל חסרה לך חצי שנה מדרישת 2+ שנים והמשרה דורשת עבודה אצל לקוחות ותואר מצטיין ממוסד מוביל.",
+    "score_breakdown": [
+      "דורש 2 שנים +10",
+      "סטאק תואם +15",
+      "פול סטאק בתיאור +5",
+      "בונה מוצר בינה מלאכותית +12"
+    ],
+    "posted": "2026-12-17",
+    "job_id": "ee9499c70a15b516"
   }
 ]
