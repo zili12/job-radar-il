@@ -1492,5 +1492,25 @@
     ],
     "posted": "2026-12-17",
     "job_id": "ee9499c70a15b516"
+  },
+  {
+    "company": "Play Perfect",
+    "title": "Back End Developer",
+    "referral_contact": "LinkedIn",
+    "referral_type": "LinkedIn",
+    "location": "Tel Aviv",
+    "url": "https://www.linkedin.com/jobs/view/4502016633/",
+    "experience": "2+ years",
+    "discovered_at": "2026-12-17T18:08:36.611616",
+    "source": "linkedin",
+    "match_score": 68,
+    "match_reason": "יש לך ניסיון בבקאנד, ב-MongoDB/PostgreSQL ובעבודה עם Claude Code, אבל הסטאק המרכזי הוא C#/.NET שאין לך ניסיון בו וחסרות לך כמה חודשים לשנתיים הנדרשות.",
+    "score_breakdown": [
+      "דורש 2 שנים +10",
+      "סטאק תואם חלקית +5",
+      "עבודה עם כלי בינה מלאכותית +3"
+    ],
+    "posted": "2026-12-17",
+    "job_id": "d99935e6fb604cdd"
   }
 ]
