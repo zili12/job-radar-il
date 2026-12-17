@@ -1384,5 +1384,27 @@
     ],
     "posted": "2026-12-16",
     "job_id": "5ade14fc95888280"
+  },
+  {
+    "company": "Appsforce",
+    "title": "Full Stack Engineer",
+    "referral_contact": "LinkedIn",
+    "referral_type": "LinkedIn",
+    "location": "Netanya",
+    "url": "https://www.linkedin.com/jobs/view/4503478759/",
+    "experience": "3+ years",
+    "discovered_at": "2026-12-17T12:52:42.095095",
+    "source": "linkedin",
+    "match_score": 68,
+    "match_reason": "הסטאק (React, Node.js, AWS) תואם בדיוק למה שיש לך, אבל נדרשות 3 שנות ניסיון וניסיון מעשי בבניית AI Agents עם Bedrock, Vertex AI ו-LangChain שחסר לך.",
+    "score_breakdown": [
+      "דורש 3 שנים +0",
+      "סטאק תואם +15",
+      "חסר כחובה: Amazon Bedrock, Vertex AI, LangChain, AI Agents -24",
+      "פול סטאק בכותרת +15",
+      "בונה מוצר בינה מלאכותית +12"
+    ],
+    "posted": "2026-12-17",
+    "job_id": "8f78302597b27519"
   }
 ]
