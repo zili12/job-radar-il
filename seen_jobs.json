@@ -1406,5 +1406,26 @@
     ],
     "posted": "2026-12-17",
     "job_id": "8f78302597b27519"
+  },
+  {
+    "company": "Aman Group",
+    "title": "מפתח/ת Fullstack",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Modi'in Illit / Jerusalem",
+    "url": "https://www.aman.co.il/careers/%d7%a4%d7%99%d7%aa%d7%95%d7%97-%d7%aa%d7%95%d7%9b%d7%a0%d7%94/%d7%9e%d7%a4%d7%aa%d7%97-%d7%aa-fullstack/",
+    "experience": "מעל שנתיים ניסיון בפיתוח תוכנה",
+    "discovered_at": "2026-12-17T14:21:17.049365",
+    "source": "career_page",
+    "match_score": 93,
+    "match_reason": "יש לך ניסיון ב-React, Node.js, SQL ו-CI/CD ושימוש בכלי AI, שזה בדיוק מה שנדרש, אבל חסר לך קצת ניסיון מול הדרישה למעל שנתיים, והמשרה היברידית במודיעין עילית/ירושלים.",
+    "score_breakdown": [
+      "דורש 2 שנים +10",
+      "סטאק תואם +15",
+      "פול סטאק בכותרת +15",
+      "עבודה עם כלי בינה מלאכותית +3"
+    ],
+    "posted": "",
+    "job_id": "7d5a6898e2d4f605"
   }
 ]
