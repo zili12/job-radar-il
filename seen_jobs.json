@@ -1363,5 +1363,26 @@
     ],
     "posted": "2026-12-16",
     "job_id": "783939e6a6246c2b"
+  },
+  {
+    "company": "Mobileye",
+    "title": "Software Developer (Development Infrastructure) - Temporary Position",
+    "referral_contact": "LinkedIn",
+    "referral_type": "LinkedIn",
+    "location": "Jerusalem",
+    "url": "https://www.linkedin.com/jobs/view/4502164000/",
+    "experience": "2+ שנים בפיתוח Python",
+    "discovered_at": "2026-12-17T07:22:07.249911",
+    "source": "linkedin",
+    "match_score": 81,
+    "match_reason": "יש לך ניסיון ב-Python, Linux ועבודה עם כלי AI כמו Claude Code, שמתאים לדרישות, אבל חסר לך ניסיון מוכח בפיתוח פתרונות AI (LLM וסוכנים) ושנתיים ב-Python הן על הגבול, והמשרה זמנית ל-9 חודשים.",
+    "score_breakdown": [
+      "דורש 2 שנים +10",
+      "סטאק תואם +15",
+      "חסר כחובה: ניסיון מעשי בפיתוח פתרונות AI (LLM, סוכנים) -6",
+      "בונה מוצר בינה מלאכותית +12"
+    ],
+    "posted": "2026-12-16",
+    "job_id": "5ade14fc95888280"
   }
 ]
