@@ -1344,5 +1344,24 @@
     ],
     "posted": "2026-12-16",
     "job_id": "ff9235344a9ca6b1"
+  },
+  {
+    "company": "entrypoint",
+    "title": "Junior Software Developer-5725",
+    "referral_contact": "LinkedIn",
+    "referral_type": "LinkedIn",
+    "location": "Or Yehuda",
+    "url": "https://www.linkedin.com/jobs/view/4502132207/",
+    "experience": "0-3 years",
+    "discovered_at": "2026-12-17T05:36:58.873255",
+    "source": "linkedin",
+    "match_score": 60,
+    "match_reason": "משרה זוטרה שמתאימה לניסיון שלך, ויש לך Python ו-SQL, אבל התחום הוא מערכות תעשייתיות ו-Windows עם C#/C++ ופחות פיתוח Full-Stack או AI.",
+    "score_breakdown": [
+      "שנים לא צוינו +5",
+      "סטאק תואם חלקית +5"
+    ],
+    "posted": "2026-12-16",
+    "job_id": "783939e6a6246c2b"
   }
 ]
