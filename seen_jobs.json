@@ -1532,5 +1532,25 @@
     ],
     "posted": "2026-12-17",
     "job_id": "fa65313d7f293211"
+  },
+  {
+    "company": "Annapurna Labs",
+    "title": "Cloud Software Engineer, Annapurna Labs",
+    "referral_contact": "LinkedIn",
+    "referral_type": "LinkedIn",
+    "location": "Haifa",
+    "url": "https://www.linkedin.com/jobs/view/4503912354/",
+    "experience": "1+ years",
+    "discovered_at": "2026-12-18T17:37:53.776553",
+    "source": "linkedin",
+    "match_score": 68,
+    "match_reason": "הדרישה של שנה ניסיון ושפת תכנות אחת מתאימה לך, והניסיון שלך ב-AWS ו-CI/CD רלוונטי, אבל התפקיד ממוקד באוטומציה ותשתיות ולא בפיתוח Full-Stack, והתחרות על משרות באמזון גבוהה.",
+    "score_breakdown": [
+      "דורש 1 שנים +10",
+      "סטאק תואם חלקית +5",
+      "עבודה עם כלי בינה מלאכותית +3"
+    ],
+    "posted": "2026-12-18",
+    "job_id": "ae32d7f39990042f"
   }
 ]
