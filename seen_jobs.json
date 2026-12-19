@@ -1552,5 +1552,25 @@
     ],
     "posted": "2026-12-18",
     "job_id": "ae32d7f39990042f"
+  },
+  {
+    "company": "Twine Security",
+    "title": "FDE - Software Engineer",
+    "referral_contact": "LinkedIn",
+    "referral_type": "LinkedIn",
+    "location": "Tel Aviv",
+    "url": "https://www.linkedin.com/jobs/view/4503378753/",
+    "experience": "3-4 years",
+    "discovered_at": "2026-12-19T23:16:07.601392",
+    "source": "linkedin",
+    "match_score": 77,
+    "match_reason": "יש לך ניסיון ב-Python, REST APIs, SQL ו-AWS וגם עבודה עם כלי AI, אבל חסרות לך שנות הניסיון המבוקשות (3-4) ועבודה מול לקוחות בתפקיד הנדסת פריסה.",
+    "score_breakdown": [
+      "דורש 3 שנים +0",
+      "סטאק תואם +15",
+      "בונה מוצר בינה מלאכותית +12"
+    ],
+    "posted": "2026-12-19",
+    "job_id": "cbcec3dd306c5092"
   }
 ]
