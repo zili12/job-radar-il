@@ -55,7 +55,8 @@ const STATUSES = ['הוגש', 'בבדיקה', 'ראיון טלפוני', 'ראי
 const CLOSED_STATUSES = ['הצעה', 'נדחיתי', 'ויתרתי', 'המשרה ירדה'];
 const VIA = {direct: 'ישירות באתר החברה', linkedin: 'דרך לינקדאין', friend: 'חבר או מכיר', agency: 'חברת השמה', other: 'אחר'};
 const VIA_NEEDS_NAME = ['friend', 'agency', 'other'];
-const VERDICTS = {good: '👍 מתאים', bad: '👎 לא מתאים', applied: '✅ הגשתי'};
+const VERDICTS = {good: '👍 מתאים', bad: '👎 לא מתאים', applied: '✅ הגשתי', closed: '🚫 נסגרה'};
+const CLOSED_WORDS = ['נסגרה', 'סגורה', 'נסגר', 'סגור'];
 const TAG = /\b(via|cv|note)-([0-9a-zA-Z]{6,24})\b/;
 const RLM = '‏';
 
@@ -316,7 +317,14 @@ function handle_(u, chat) {
   if (tag) return onAnswer_(tag[1], tag[2], text);
   const link = /https?:\/\/\S+/.exec(text);
   if (link && !replied.message_id) return onManualLink_(link[0]);
-  logFeedback_(jobIdFromMarkup_(replied), 'comment', text);
+  const repliedId = jobIdFromMarkup_(replied);
+  if (repliedId && CLOSED_WORDS.indexOf(text.replace(/[.!]/g, '')) >= 0) {
+    markClosed_(repliedId);
+    if (deleteMessage_(replied)) { deleteMessage_(m); return; }
+    editButtons_(Object.assign({chat: m.chat}, replied), [[{text: 'נרשם: ' + VERDICTS.closed, callback_data: 'fb:noop:0'}]]);
+    return send_(RLM + '🚫 סומנה כסגורה בגיליון. ההודעה ישנה מדי למחיקה.');
+  }
+  logFeedback_(repliedId, 'comment', text);
   send_(RLM + '📝 נרשם כהערה.');
 }
 
@@ -325,6 +333,7 @@ function help_() {
     RLM + 'מה אפשר לעשות כאן:',
     RLM + '✅ ללחוץ "הגשתי" על משרה, והיא נרשמת בגיליון.',
     RLM + '🔗 לשלוח קישור למשרה שמצאת לבד, והיא נרשמת כהגשה.',
+    RLM + '🚫 ללחוץ "נסגרה" על משרה שכבר אי אפשר להגיש אליה. ההודעה נמחקת. בהודעות בלי הכפתור: להשיב עליהן במילה נסגרה.',
     RLM + '📎 לשלוח קובץ קורות חיים בתשובה לשאלה, והוא נשמר בדרייב.',
     RLM + '📊 הגיליון: ' + SpreadsheetApp.getActiveSpreadsheet().getUrl(),
   ].join('\n');
@@ -347,6 +356,12 @@ function onButton_(parts, msg) {
     setFields_(SENT, id, {feedback: VERDICTS[a]});
     editButtons_(msg, [[{text: 'נרשם: ' + VERDICTS[a], callback_data: 'fb:noop:0'},
                         {text: VERDICTS.applied, callback_data: 'fb:applied:' + id}]]);
+    return;
+  }
+  if (kind === 'fb' && a === 'closed') {
+    markClosed_(id);
+    // Telegram lets a bot delete its own messages only for 48 hours; older ones keep a marker.
+    if (!deleteMessage_(msg)) editButtons_(msg, [[{text: 'נרשם: ' + VERDICTS.closed, callback_data: 'fb:noop:0'}]]);
     return;
   }
   if (kind === 'fb' && a === 'applied') {
@@ -382,6 +397,11 @@ function onButton_(parts, msg) {
     editButtons_(msg, [[{text: 'דילגת', callback_data: 'fb:noop:0'}]]);
     return done_(id);
   }
+}
+
+function deleteMessage_(msg) {
+  if (!msg || !msg.message_id) return false;
+  return Boolean(tg_('deleteMessage', {chat_id: props_().getProperty('TG_CHAT'), message_id: msg.message_id}));
 }
 
 function editButtons_(msg, keyboard) {
@@ -458,6 +478,12 @@ function cvFolder_() {
   const folder = DriveApp.createFolder(CV_FOLDER_NAME);
   p.setProperty('CV_FOLDER_ID', folder.getId());
   return folder;
+}
+
+/** The job can no longer be applied to: noted in the sent tab and the feedback log, not as a bad fit. */
+function markClosed_(id) {
+  logFeedback_(id, 'closed', '');
+  setFields_(SENT, id, {feedback: VERDICTS.closed});
 }
 
 function logFeedback_(jobId, verdict, comment, job) {
