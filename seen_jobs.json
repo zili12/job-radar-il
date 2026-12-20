@@ -1572,5 +1572,26 @@
     ],
     "posted": "2026-12-19",
     "job_id": "cbcec3dd306c5092"
+  },
+  {
+    "company": "Yair Electronics",
+    "title": "AI & Business Automation Developer",
+    "referral_contact": "LinkedIn",
+    "referral_type": "LinkedIn",
+    "location": "Rishon LeZion",
+    "url": "https://www.linkedin.com/jobs/view/4502802295/",
+    "experience": "Entry level, no experience required",
+    "discovered_at": "2026-12-20T06:52:57.313423",
+    "source": "linkedin",
+    "match_score": 77,
+    "match_reason": "יש לך ניסיון עם Claude Code, פיתוח Full-Stack ואינטגרציות API, והתפקיד פתוח גם למתחילים, אבל הוא יותר פיתוח כלים ואוטומציות פנימיות לעסק מאשר הנדסת תוכנה קלאסית.",
+    "score_breakdown": [
+      "שנים לא צוינו +5",
+      "סטאק תואם חלקית +5",
+      "בונה מוצר בינה מלאכותית +12",
+      "סיכוי גבוה לזימון +5"
+    ],
+    "posted": "2026-12-20",
+    "job_id": "ffbf34bb11a2b9b1"
   }
 ]
