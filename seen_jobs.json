@@ -1593,5 +1593,26 @@
     ],
     "posted": "2026-12-20",
     "job_id": "ffbf34bb11a2b9b1"
+  },
+  {
+    "company": "Ness Technologies | נס טכנולוגיות",
+    "title": "Full Stack Developer",
+    "referral_contact": "LinkedIn",
+    "referral_type": "LinkedIn",
+    "location": "Herzliya",
+    "url": "https://www.linkedin.com/jobs/view/4504398706/",
+    "experience": "2+ years Full Stack, 2+ years Python",
+    "discovered_at": "2026-12-20T08:08:06.166852",
+    "source": "linkedin",
+    "match_score": 78,
+    "match_reason": "יש לך ניסיון ב-Python, React ו-REST APIs שמתאים לתפקיד, אבל חסר לך ניסיון ב-FastAPI, ויש לך כשנה וחצי ניסיון בלבד מול דרישה של שנתיים וגם צורך בתהליך סיווג ביטחוני.",
+    "score_breakdown": [
+      "דורש 2 שנים +10",
+      "סטאק תואם +15",
+      "חסר כחובה: FastAPI, security clearance -12",
+      "פול סטאק בכותרת +15"
+    ],
+    "posted": "2026-12-20",
+    "job_id": "347095192a0a0c85"
   }
 ]
