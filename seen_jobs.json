@@ -1635,5 +1635,26 @@
     ],
     "posted": "2026-12-20",
     "job_id": "88eb752ff013344d"
+  },
+  {
+    "company": "Jeen.ai",
+    "title": "Full Stack Engineer – Applied AI",
+    "referral_contact": "LinkedIn",
+    "referral_type": "LinkedIn",
+    "location": "Center District",
+    "url": "https://www.linkedin.com/jobs/view/4504512217/",
+    "experience": "3+ years",
+    "discovered_at": "2026-12-20T10:06:55.178070",
+    "source": "linkedin",
+    "match_score": 92,
+    "match_reason": "יש לך סטאק תואם (React, TypeScript, Node, Python, AWS) וניסיון עם כלי AI, אבל חסרות לך כשנה וחצי ניסיון מהנדרש וניסיון מוכח בחיבור LLM לפרודקשן.",
+    "score_breakdown": [
+      "דורש 3 שנים +0",
+      "סטאק תואם +15",
+      "פול סטאק בכותרת +15",
+      "בונה מוצר בינה מלאכותית +12"
+    ],
+    "posted": "2026-12-20",
+    "job_id": "de4406f9417aca23"
   }
 ]
