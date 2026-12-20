@@ -1614,5 +1614,26 @@
     ],
     "posted": "2026-12-20",
     "job_id": "347095192a0a0c85"
+  },
+  {
+    "company": "Connecteam",
+    "title": "Junior Platform Engineer",
+    "referral_contact": "LinkedIn",
+    "referral_type": "LinkedIn",
+    "location": "Tel Aviv",
+    "url": "https://www.linkedin.com/jobs/view/4504501628/",
+    "experience": "1-2 years",
+    "discovered_at": "2026-12-20T08:51:59.652260",
+    "source": "linkedin",
+    "match_score": 85,
+    "match_reason": "יש לך ניסיון של שנה וחצי עם Python ו-Django, ידע ב-SQL ותואר במדעי המחשב, אז הדרישות מתאימות לך; ההיקף של עבודה על נתונים בקנה מידה גדול הוא החלק היחיד שאולי חסר לך.",
+    "score_breakdown": [
+      "דורש 1 שנים +10",
+      "סטאק תואם +15",
+      "פול סטאק בתיאור +5",
+      "סיכוי גבוה לזימון +5"
+    ],
+    "posted": "2026-12-20",
+    "job_id": "88eb752ff013344d"
   }
 ]
