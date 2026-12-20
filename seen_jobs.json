@@ -1656,5 +1656,27 @@
     ],
     "posted": "2026-12-20",
     "job_id": "de4406f9417aca23"
+  },
+  {
+    "company": "Skai",
+    "title": "AI Engineer",
+    "referral_contact": "LinkedIn",
+    "referral_type": "LinkedIn",
+    "location": "Tel Aviv",
+    "url": "https://www.linkedin.com/jobs/view/4503600758/",
+    "experience": "2-5 years",
+    "discovered_at": "2026-12-20T12:08:36.257932",
+    "source": "linkedin",
+    "match_score": 88,
+    "match_reason": "יש לך תואר במדעי המחשב, ניסיון פולסטאק ועבודה יומיומית עם Claude Code, וחסר לך רק קצת ניסיון לעומת הדרישה של 2 שנים.",
+    "score_breakdown": [
+      "דורש 2 שנים +10",
+      "סטאק תואם +15",
+      "פול סטאק בתיאור +5",
+      "עבודה עם כלי בינה מלאכותית +3",
+      "סיכוי גבוה לזימון +5"
+    ],
+    "posted": "2026-12-20",
+    "job_id": "c4e3b2117b84e901"
   }
 ]
