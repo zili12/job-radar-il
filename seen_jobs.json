@@ -1678,5 +1678,25 @@
     ],
     "posted": "2026-12-20",
     "job_id": "c4e3b2117b84e901"
+  },
+  {
+    "company": "Gotfriends",
+    "title": "Backend Developer",
+    "referral_contact": "LinkedIn",
+    "referral_type": "LinkedIn",
+    "location": "Tel Aviv",
+    "url": "https://www.linkedin.com/jobs/view/4502871096/",
+    "experience": "3 years",
+    "discovered_at": "2026-12-21T08:52:02.692149",
+    "source": "linkedin",
+    "match_score": 77,
+    "match_reason": "יש לך ניסיון ב-Python, Node.js ו-AWS שמתאים לתפקיד ה-Backend וליכולות ה-AI, אבל חסרות לך כשנה וחצי ניסיון מול 3 שנים נדרשות וכן היכרות עם Snowflake ו-Databricks.",
+    "score_breakdown": [
+      "דורש 3 שנים +0",
+      "סטאק תואם +15",
+      "בונה מוצר בינה מלאכותית +12"
+    ],
+    "posted": "2026-12-21",
+    "job_id": "62b0f929655ebeb1"
   }
 ]
