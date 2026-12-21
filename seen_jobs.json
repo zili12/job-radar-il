@@ -1698,5 +1698,25 @@
     ],
     "posted": "2026-12-21",
     "job_id": "62b0f929655ebeb1"
+  },
+  {
+    "company": "Twine Security",
+    "title": "Software Engineer - Solution",
+    "referral_contact": "LinkedIn",
+    "referral_type": "LinkedIn",
+    "location": "Tel Aviv",
+    "url": "https://www.linkedin.com/jobs/view/4504032745/",
+    "experience": "3-4 years",
+    "discovered_at": "2026-12-21T17:09:34.220764",
+    "source": "linkedin",
+    "match_score": 68,
+    "match_reason": "יש לך Python, REST APIs, SQL וגישת AI-first שמתאימים לתפקיד, אבל נדרשות 3-4 שנות ניסיון ויש לך כ-1.5, והתפקיד כולל עבודה מול לקוחות.",
+    "score_breakdown": [
+      "דורש 3 שנים +0",
+      "סטאק תואם +15",
+      "עבודה עם כלי בינה מלאכותית +3"
+    ],
+    "posted": "2026-12-21",
+    "job_id": "c1a7ab8457c6e88d"
   }
 ]
