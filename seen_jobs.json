@@ -1718,5 +1718,26 @@
     ],
     "posted": "2026-12-21",
     "job_id": "c1a7ab8457c6e88d"
+  },
+  {
+    "company": "Check Point Software",
+    "title": "Software Developer",
+    "referral_contact": "LinkedIn",
+    "referral_type": "LinkedIn",
+    "location": "Tel Aviv",
+    "url": "https://www.linkedin.com/jobs/view/4505106260/",
+    "experience": "2+ years, strong Python",
+    "discovered_at": "2026-12-21T23:35:16.063960",
+    "source": "linkedin",
+    "match_score": 92,
+    "match_reason": "יש לך התאמה טובה ב-Python, ב-AWS, ב-SQL ובפיתוח Full-Stack, אך חסר לך מעט ניסיון ביחס לדרישה של 2+ שנים, וגם Angular וסייבר שמוגדרים כיתרון.",
+    "score_breakdown": [
+      "דורש 2 שנים +10",
+      "סטאק תואם +15",
+      "פול סטאק בתיאור +5",
+      "בונה מוצר בינה מלאכותית +12"
+    ],
+    "posted": "2026-12-21",
+    "job_id": "8c6afbc4fd16ba68"
   }
 ]
