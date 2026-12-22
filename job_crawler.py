@@ -174,6 +174,8 @@ def load_candidate_profile():
 USER_CONFIG = load_user_config()
 CANDIDATE_PROFILE = load_candidate_profile()
 MIN_MATCH_SCORE = int(USER_CONFIG.get("min_match_score", 60))
+# Jobs below this go to the Google Sheet only, without an alert.
+TELEGRAM_MIN_SCORE = int(USER_CONFIG.get("telegram_min_score", MIN_MATCH_SCORE))
 TARGET_LOCATION = str(USER_CONFIG.get("location", "Israel")).strip() or "Israel"
 IS_ISRAEL_TARGET = TARGET_LOCATION.lower() in ("israel", "ישראל")
 
@@ -385,6 +387,14 @@ def has_excessive_min_yoe(text, max_allowed_yoe):
 
 
 # --- Helper Functions ---
+
+def split_alerts(jobs, borderline, sheet_enabled):
+    """Which jobs are worth an alert. The rest are only registered in the sheet;
+    without a sheet they would be lost, so then everything is sent."""
+    if not sheet_enabled:
+        return jobs, borderline
+    return [j for j in jobs if (j.get("match_score") or 0) >= TELEGRAM_MIN_SCORE], []
+
 
 def compute_job_hash(company, title, url):
     normalized = f"{company.strip().lower()}::{title.strip().lower()}::{url.strip().lower()}"
@@ -1296,8 +1306,13 @@ def main():
     save_json(EVALUATED_FILE, evaluated)
 
     try:
+        import tracker
         from notifier import notify_new_jobs
-        notify_new_jobs(notify_this_run, borderline_this_run)
+        alerts, alert_borderline = split_alerts(notify_this_run, borderline_this_run, tracker.enabled())
+        quiet = len(notify_this_run) + len(borderline_this_run) - len(alerts) - len(alert_borderline)
+        if quiet:
+            print(f"[*] {quiet} job(s) below {TELEGRAM_MIN_SCORE} go to the sheet only")
+        notify_new_jobs(alerts, alert_borderline)
     except Exception as exc:
         print(f"[!] Notification step failed: {exc}")
     try:
