@@ -1804,5 +1804,26 @@
     ],
     "posted": "2026-12-22",
     "job_id": "525fffab653b24ef"
+  },
+  {
+    "company": "First Media US",
+    "title": "Mid-Level Full-Stack Developer",
+    "referral_contact": "LinkedIn",
+    "referral_type": "LinkedIn",
+    "location": "Tel Aviv",
+    "url": "https://www.linkedin.com/jobs/view/4504485425/",
+    "experience": "3+ years",
+    "discovered_at": "2026-12-22T17:51:58.630076",
+    "source": "linkedin",
+    "match_score": 83,
+    "match_reason": "הסטאק (Node.js, TypeScript, Python, React) והעבודה עם כלי AI מתאימים לך מאוד, אבל נדרשות 3+ שנות ניסיון ויש לך כ-1.5.",
+    "score_breakdown": [
+      "דורש 3 שנים +0",
+      "סטאק תואם +15",
+      "פול סטאק בכותרת +15",
+      "עבודה עם כלי בינה מלאכותית +3"
+    ],
+    "posted": "2026-12-22",
+    "job_id": "f8b29ef66e9ffdd8"
   }
 ]
