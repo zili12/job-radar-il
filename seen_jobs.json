@@ -1825,5 +1825,48 @@
     ],
     "posted": "2026-12-22",
     "job_id": "f8b29ef66e9ffdd8"
+  },
+  {
+    "company": "SafeBreach",
+    "title": "Backend Software Engineer - Cloud & AI Agent Team",
+    "referral_contact": "LinkedIn",
+    "referral_type": "LinkedIn",
+    "location": "Tel Aviv",
+    "url": "https://www.linkedin.com/jobs/view/4505453599/",
+    "experience": "Not stated",
+    "discovered_at": "2026-12-22T20:37:54.937827",
+    "source": "linkedin",
+    "match_score": 81,
+    "match_reason": "יש לך התאמה חזקה ב-Node.js, Python, AWS, React ו-Claude Code, אבל חסר לך ניסיון מוכח בבניית סוכני AI או פיצ'רים מבוססי LLM.",
+    "score_breakdown": [
+      "שנים לא צוינו +5",
+      "סטאק תואם +15",
+      "חסר כחובה: LLM agents -6",
+      "פול סטאק בתיאור +5",
+      "בונה מוצר בינה מלאכותית +12"
+    ],
+    "posted": "2026-12-22",
+    "job_id": "057de0570a3cb57e"
+  },
+  {
+    "company": "SafeBreach",
+    "title": "Backend Engineer - Core Platform",
+    "referral_contact": "LinkedIn",
+    "referral_type": "LinkedIn",
+    "location": "Tel Aviv",
+    "url": "https://www.linkedin.com/jobs/view/4505468225/",
+    "experience": "3+ years Node.js (Senior)",
+    "discovered_at": "2026-12-22T20:37:54.937882",
+    "source": "linkedin",
+    "match_score": 67,
+    "match_reason": "יש לך התאמה ב-Node.js ובעבודה עם Claude Code, אבל זו משרת Senior שדורשת 3+ שנות ניסיון ב-Node.js ויש לך כ-1.5 שנות ניסיון.",
+    "score_breakdown": [
+      "דורש 3 שנים +0",
+      "סטאק תואם +15",
+      "בונה מוצר בינה מלאכותית +12",
+      "סיכוי נמוך לזימון -10"
+    ],
+    "posted": "2026-12-22",
+    "job_id": "81f315ef4f224681"
   }
 ]
