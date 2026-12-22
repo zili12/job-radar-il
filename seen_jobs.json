@@ -1760,5 +1760,28 @@
     ],
     "posted": "2026-12-22",
     "job_id": "eef5f0aa9991c072"
+  },
+  {
+    "company": "EY",
+    "title": "Full Stack AI Engineer",
+    "referral_contact": "LinkedIn",
+    "referral_type": "LinkedIn",
+    "location": "Tel Aviv",
+    "url": "https://www.linkedin.com/jobs/view/4503185339/",
+    "experience": "3+ years",
+    "discovered_at": "2026-12-22T10:51:43.375508",
+    "source": "linkedin",
+    "match_score": 64,
+    "match_reason": "יש לך התאמה טובה ב-TypeScript, Python ו-AWS, אבל חסרים לך 3 שנות ניסיון, סוכן LLM בפרודקשן עם הערכות ואינטגרציה למערכות ארגוניות.",
+    "score_breakdown": [
+      "דורש 3 שנים +0",
+      "סטאק תואם +15",
+      "חסר כחובה: Production LLM agents, LLM evaluations, Enterprise system integrations -18",
+      "פול סטאק בכותרת +15",
+      "בונה מוצר בינה מלאכותית +12",
+      "סיכוי נמוך לזימון -10"
+    ],
+    "posted": "2026-12-22",
+    "job_id": "bc8386655e4cfe9c"
   }
 ]
