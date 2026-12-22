@@ -1783,5 +1783,26 @@
     ],
     "posted": "2026-12-22",
     "job_id": "bc8386655e4cfe9c"
+  },
+  {
+    "company": "Entrio",
+    "title": "AI Engineer",
+    "referral_contact": "LinkedIn",
+    "referral_type": "LinkedIn",
+    "location": "Herzliya",
+    "url": "https://www.linkedin.com/jobs/view/4503182214/",
+    "experience": "2-3 years in data automation/integration, data engineering or data science",
+    "discovered_at": "2026-12-22T13:53:45.054001",
+    "source": "linkedin",
+    "match_score": 81,
+    "match_reason": "יש לך Python, מסדי נתונים וענן שמתאימים לתפקיד, אבל חסר לך ניסיון מוכח בתזמור תהליכים, וייתכן שגם בהנדסת נתונים ובפיתוח מוצרי GenAI.",
+    "score_breakdown": [
+      "דורש 2 שנים +10",
+      "סטאק תואם +15",
+      "חסר כחובה: Process orchestration -6",
+      "בונה מוצר בינה מלאכותית +12"
+    ],
+    "posted": "2026-12-22",
+    "job_id": "525fffab653b24ef"
   }
 ]
