@@ -5,6 +5,7 @@
   "location": "Israel",
   "include_student_and_graduate": false,
   "min_match_score": 60,
+  "telegram_min_score": 75,
   "target_roles": [
     "Software Development",
     "Backend",

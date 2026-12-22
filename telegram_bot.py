@@ -102,7 +102,8 @@ def build_payloads(jobs, borderline):
         out.append(p)
 
     if jobs:
-        add_text(f"{RLM}🔔 <b>{len(jobs)} משרות חדשות שמתאימות לך</b>")
+        if len(jobs) > 1:  # a heading for a single job is just a second alert
+            add_text(f"{RLM}🔔 <b>{len(jobs)} משרות חדשות שמתאימות לך</b>")
         for j in jobs:
             add_job(j)
     if borderline:

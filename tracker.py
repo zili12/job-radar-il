@@ -1,8 +1,8 @@
 """
 Bridge to your private Google Sheet (the Apps Script web app in tracker_apps_script.gs).
 
-The crawler only registers the jobs it sent, with their full description, in the sheet's
-"משרות שנשלחו" tab. Everything else - the Telegram buttons, the questions after "הגשתי",
+The crawler registers every job it approved, including the ones that scored too low for a
+Telegram alert, with their full description, in the sheet's "משרות שנשלחו" tab. Everything else - the Telegram buttons, the questions after "הגשתי",
 CV files, job links you send - is handled by the sheet's script, every minute.
 
 Secrets: TRACKER_URL (the web app URL), TRACKER_TOKEN (printed by the script's `setup`).
