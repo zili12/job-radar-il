@@ -12,7 +12,9 @@
  *     so the sheet knows every job's details and full description.
  *   - dispatchScan() runs every 15 minutes, 07:00-23:00 Israel time, and starts the crawler on
  *     GitHub (GitHub's own schedule fires only a few times a day).
- *   - checkOnline() runs daily and marks applications whose job posting was taken down.
+ *   - checkOnline() runs daily and marks applications whose job posting was taken down,
+ *     and jobs not applied to yet that have closed.
+ *   - readInbox_() runs with poll() and records what was pressed on the private jobs page.
  *
  * Setup (once): paste this file, save, run setup() and authorize. Then, in Project Settings >
  * Script properties, add TG_TOKEN (the bot token), TG_CHAT (your chat id) and, for the 15-minute
@@ -28,6 +30,7 @@ const TZ = 'Asia/Jerusalem';
 const SCAN_HOURS = [7, 23];          // first and last hour (inclusive) for the 15-minute scans
 const FULL_SCAN_HOURS = [9, 14, 19]; // the first dispatch in these hours is a full scan
 const CV_FOLDER_NAME = 'קורות חיים שנשלחו';
+const INBOX_NAME = 'פעולות מהעמוד';  // inside the CV folder: the jobs page leaves its actions here
 const DESCRIPTION_MAX = 45000;       // a cell holds 50k characters
 
 const APPS = {
@@ -293,9 +296,10 @@ function webhookInfo() {
 function poll() {
   const p = props_();
   if (!p.getProperty('TG_TOKEN') || !p.getProperty('TG_CHAT')) return;
-  if (p.getProperty('TG_WEBHOOK')) return;
   const lock = LockService.getScriptLock();
   if (!lock.tryLock(2000)) return;
+  try { readInbox_(); } catch (err) { console.error('inbox: ' + err); }
+  if (p.getProperty('TG_WEBHOOK')) return lock.releaseLock();
   try {
     const offset = Number(p.getProperty('TG_OFFSET') || 0);
     const payload = {timeout: 0, allowed_updates: ['callback_query', 'message']};
@@ -307,6 +311,77 @@ function poll() {
     });
   } finally {
     lock.releaseLock();
+  }
+}
+
+// ---------------------------------------------------------------- actions from the jobs page
+
+// The page cannot write to this sheet, so it saves each action as a small JSON file in a
+// private Drive folder. poll() reads the folder every minute and moves handled files to the trash.
+function readInbox_() {
+  const p = props_();
+  let box = null;
+  const known = p.getProperty('INBOX_ID');
+  if (known) { try { box = DriveApp.getFolderById(known); } catch (err) { box = null; } }
+  if (!box) {
+    const parent = cvFolder_();
+    const found = parent.getFoldersByName(INBOX_NAME);
+    box = found.hasNext() ? found.next() : parent.createFolder(INBOX_NAME);
+    p.setProperty('INBOX_ID', box.getId());
+  }
+  const files = box.getFiles();
+  const list = [];
+  while (files.hasNext() && list.length < 40) list.push(files.next());
+  list.filter(f => /^action-\d+-[a-z0-9]+\.json$/.test(f.getName()))
+    .sort((a, b) => (a.getName() < b.getName() ? -1 : 1))
+    .forEach(f => {
+      try {
+        if (f.getSize() < 20000) JSON.parse(f.getBlob().getDataAsString('UTF-8')).actions.slice(0, 50).forEach(onAction_);
+      } catch (err) { console.error('inbox ' + f.getName() + ': ' + err); }
+      f.setTrashed(true);
+    });
+}
+
+function onAction_(a) {
+  const id = String(a.id || '');
+  if (!/^[0-9a-zA-Z]{6,24}$/.test(id)) return;
+  const str = (v, n) => String(v || '').slice(0, n);
+  if (a.do === 'applied') {
+    const res = recordApplication_(id, {});
+    const f = {};
+    if (a.via) f.via = str(a.via, 300);
+    if (a.cv) f.cv = str(a.cv, 300);
+    if (/^https:\/\/(drive|docs)\.google\.com\//.test(a.cv_file || '')) f.cv_file = a.copy ? cvCopy_(a.cv_file, res.row) : str(a.cv_file, 300);
+    if (a.notes) f.notes = str(a.notes, 1000);
+    setFields_(APPS, id, f);
+    if (!res.existed) logFeedback_(id, 'applied', 'מהעמוד', res.row);
+  } else if (a.do === 'status') {
+    if (STATUSES.indexOf(a.status) >= 0) setFields_(APPS, id, {status: a.status});
+  } else if (a.do === 'notes') {
+    setFields_(APPS, id, {notes: str(a.notes, 1000)});
+  } else if (a.do === 'bad') {
+    logFeedback_(id, 'bad', str(a.notes, 500));
+    setFields_(SENT, id, {feedback: VERDICTS.bad});
+  } else if (a.do === 'closed') {
+    markClosed_(id);
+  } else if (a.do === 'back') {
+    setFields_(SENT, id, {feedback: ''});
+  } else if (a.do === 'out' && a.person) {
+    recordOutreach_(id, str(a.person, 200), true);
+  } else if (a.do === 'outstatus' && OUT_STATUS[a.status]) {
+    setFields_(OUTREACH, id, {status: OUT_STATUS[a.status]});
+  }
+}
+
+/** A general CV may be edited later, so the application keeps a copy of the version that was sent. */
+function cvCopy_(url, row) {
+  try {
+    const src = DriveApp.getFileById(/\/d\/([\w-]+)/.exec(url)[1]);
+    const name = [today_(), row.company, row.title].filter(Boolean).join(' - ').replace(/[\\/:*?"<>|]/g, ' ').slice(0, 150);
+    return src.makeCopy(name + '.pdf', cvFolder_()).getUrl();
+  } catch (err) {
+    console.warn('cv copy: ' + err);
+    return url;
   }
 }
 
@@ -473,10 +548,11 @@ function askPerson_(id) {
     {reply_markup: {force_reply: true, input_field_placeholder: 'שם'}});
 }
 
-function recordOutreach_(jobId, person) {
+function recordOutreach_(jobId, person, quiet) {
   const job = readRow_(SENT, jobId) || readRow_(APPS, jobId) || {};
   appendRow_(OUTREACH, {id: 'o' + Date.now().toString(36), sent_at: today_(), person: person.slice(0, 200),
     company: job.company, title: job.title, status: OUT_STATUS.sent, url: job.url, job_id: jobId});
+  if (quiet) return;
   send_(RLM + '✅ נרשם: פנית ל' + person.slice(0, 200) + (job.company ? ' ב' + job.company : '') +
     '. אם לא תהיה תשובה, אזכיר לך בעוד ' + REMIND_AFTER_DAYS + ' ימים.');
 }
@@ -717,8 +793,37 @@ function pageInfo_(url) {
 
 // ---------------------------------------------------------------- is the posting still up?
 
+/** Jobs not applied to yet: marks the ones that closed, and fills in a missing description or poster. */
+function checkOpenJobs_() {
+  const sh = sheet_(SENT);
+  const last = sh.getLastRow();
+  if (last < 2) return;
+  const keys = keys_(SENT);
+  const until = Date.now() + 3 * 60 * 1000;  // the whole daily run may take 6 minutes
+  const put = (row, k, v) => sh.getRange(row, keys.indexOf(k) + 1).setValue(safe_(v));
+  const data = sh.getRange(2, 1, last - 1, keys.length).getValues();
+  for (let i = data.length - 1; i >= 0 && Date.now() < until; i--) {
+    const j = {};
+    keys.forEach((k, n) => { j[k] = data[i][n]; });
+    if (!j.job_id || !j.url || j.applied || (j.feedback && j.feedback !== VERDICTS.good)) continue;
+    let down = false;
+    if (linkedinId_(j.url)) {
+      const d = linkedinPosting_(linkedinId_(j.url));
+      if (!d) continue;
+      down = d.closed;
+      if (!j.description && d.description) put(i + 2, 'description', d.description);
+      if (!j.poster && d.poster) put(i + 2, 'poster', d.poster);
+    } else {
+      const r = fetchHtml_(j.url);
+      down = r.code === 404 || r.code === 410;
+    }
+    if (down) put(i + 2, 'feedback', VERDICTS.closed + ' (בדיקה יומית ' + today_() + ')');
+  }
+}
+
 function checkOnline() {
   remindOutreach_();
+  checkOpenJobs_();
   const sh = sheet_(APPS);
   const last = sh.getLastRow();
   if (last < 2) return;
