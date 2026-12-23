@@ -7,6 +7,7 @@
  *       a CV file      -> saved to the Drive folder "קורות חיים שנשלחו", linked in the row.
  *       a job link     -> a row for a job you found yourself.
  *       👍 / 👎         -> the "משוב" tab.
+ *       "פניתי למישהו"  -> asks who, a row in the "פניות" tab, and a reminder after a few days.
  *   - doPost() receives the jobs the crawler sent ("register") into the "משרות שנשלחו" tab,
  *     so the sheet knows every job's details and full description.
  *   - dispatchScan() runs every 15 minutes, 07:00-23:00 Israel time, and starts the crawler on
@@ -44,26 +45,33 @@ const SENT = {
     ['job_id', 'מזהה'], ['sent_at', 'נשלחה'], ['kind', 'סוג'], ['company', 'חברה'], ['title', 'משרה'],
     ['url', 'קישור'], ['source', 'מקור'], ['score', 'ציון'], ['location', 'מיקום'], ['posted', 'פורסמה'],
     ['applied', 'הגשתי'], ['feedback', 'משוב'], ['reason', 'למה מתאים'], ['breakdown', 'פירוט ציון'],
-    ['description', 'תיאור המשרה'],
+    ['description', 'תיאור המשרה'], ['poster', 'מפרסם'],
   ],
 };
 const FEEDBACK = {
   name: 'משוב',
   cols: [['ts', 'זמן'], ['job_id', 'מזהה'], ['company', 'חברה'], ['title', 'משרה'], ['verdict', 'משוב'], ['comment', 'הערה']],
 };
+const OUTREACH = {
+  name: 'פניות',
+  cols: [['id', 'מזהה'], ['sent_at', 'תאריך פנייה'], ['person', 'למי'], ['company', 'חברה'], ['title', 'משרה'],
+    ['status', 'סטטוס'], ['reminded', 'תזכורת'], ['url', 'קישור'], ['job_id', 'מזהה משרה']],
+};
+const OUT_STATUS = {sent: 'נשלחה', yes: 'ענו', no: 'לא ענו'};
+const REMIND_AFTER_DAYS = 4;
 const STATUSES = ['הוגש', 'בבדיקה', 'ראיון טלפוני', 'ראיון', 'מטלת בית', 'הצעה', 'נדחיתי', 'ויתרתי', 'המשרה ירדה'];
 const CLOSED_STATUSES = ['הצעה', 'נדחיתי', 'ויתרתי', 'המשרה ירדה'];
 const VIA = {direct: 'ישירות באתר החברה', linkedin: 'דרך לינקדאין', friend: 'חבר או מכיר', agency: 'חברת השמה', other: 'אחר'};
 const VIA_NEEDS_NAME = ['friend', 'agency', 'other'];
 const VERDICTS = {good: '👍 מתאים', bad: '👎 לא מתאים', applied: '✅ הגשתי', closed: '🚫 נסגרה'};
 const CLOSED_WORDS = ['נסגרה', 'סגורה', 'נסגר', 'סגור'];
-const TAG = /\b(via|cv|note)-([0-9a-zA-Z]{6,24})\b/;
+const TAG = /\b(via|cv|note|out)-([0-9a-zA-Z]{6,24})\b/;
 const RLM = '‏';
 
 // ---------------------------------------------------------------- setup
 
 function setup() {
-  [APPS, SENT, FEEDBACK].forEach(sheet_);
+  [APPS, SENT, FEEDBACK, OUTREACH].forEach(sheet_);
   const p = props_();
   if (!p.getProperty('TOKEN')) {
     p.setProperty('TOKEN', Utilities.getUuid().replace(/-/g, '') + Utilities.getUuid().replace(/-/g, ''));
@@ -187,6 +195,7 @@ function doPost(e) {
   if (!body.token || body.token !== props_().getProperty('TOKEN')) return out_({ok: false, error: 'auth'});
   const lock = LockService.getScriptLock();
   lock.waitLock(30000);
+  let added = [], count = 0;
   try {
     if (body.action === 'register') {
       const sh = sheet_(SENT);
@@ -196,12 +205,16 @@ function doPost(e) {
       const rows = (body.jobs || []).filter(j => j.job_id && !have.has(String(j.job_id)))
         .map(j => keys.map(k => safe_(j[k])));
       if (rows.length) sh.getRange(sh.getLastRow() + 1, 1, rows.length, keys.length).setValues(rows);
-      return out_({ok: true, added: rows.length});
+      count = rows.length;
+      added = rows.slice(0, 15).map(r => ({job_id: r[0], url: r[keys.indexOf('url')]}));
+    } else {
+      return out_({ok: false, error: 'unknown action'});
     }
-    return out_({ok: false, error: 'unknown action'});
   } finally {
     lock.releaseLock();
   }
+  added.forEach(savePoster_);
+  return out_({ok: true, added: count});
 }
 
 // ---------------------------------------------------------------- Telegram
@@ -312,6 +325,9 @@ function handle_(u, chat) {
   if (m.document || (m.photo && m.photo.length)) return onFile_(m, replied);
   const text = String(m.text || '').trim();
   if (!text) return;
+  // The jobs page links to t.me/<bot>?start=applied-<id> or out-<id>, which arrives as "/start ...".
+  const start = /^\/start (applied|out)-([0-9a-zA-Z]{6,24})$/.exec(text);
+  if (start) return onStart_(start[1], start[2]);
   if (text === '/start' || text === '/help') return send_(help_());
   const tag = TAG.exec(replied.text || '');
   if (tag) return onAnswer_(tag[1], tag[2], text);
@@ -334,6 +350,7 @@ function help_() {
     RLM + '✅ ללחוץ "הגשתי" על משרה, והיא נרשמת בגיליון.',
     RLM + '🔗 לשלוח קישור למשרה שמצאת לבד, והיא נרשמת כהגשה.',
     RLM + '🚫 ללחוץ "נסגרה" על משרה שכבר אי אפשר להגיש אליה. ההודעה נמחקת. בהודעות בלי הכפתור: להשיב עליהן במילה נסגרה.',
+    RLM + '👋 ללחוץ "פניתי למישהו" אחרי ששלחת הודעה בלינקדאין. אזכיר לך אחרי ' + REMIND_AFTER_DAYS + ' ימים.',
     RLM + '📎 לשלוח קובץ קורות חיים בתשובה לשאלה, והוא נשמר בדרייב.',
     RLM + '📊 הגיליון: ' + SpreadsheetApp.getActiveSpreadsheet().getUrl(),
   ].join('\n');
@@ -351,6 +368,11 @@ function jobIdFromMarkup_(msg) {
 function onButton_(parts, msg) {
   const kind = parts[0], a = parts[1], id = parts[2];
   if (!id || id === '0') return;
+  if (kind === 'out' && a === 'ask') return askPerson_(id);
+  if (kind === 'out' && (a === 'yes' || a === 'no')) {
+    setFields_(OUTREACH, id, {status: OUT_STATUS[a]});
+    return editButtons_(msg, [[{text: 'נרשם: ' + OUT_STATUS[a], callback_data: 'fb:noop:0'}]]);
+  }
   if (kind === 'fb' && (a === 'good' || a === 'bad')) {
     logFeedback_(id, a, '');
     setFields_(SENT, id, {feedback: VERDICTS[a]});
@@ -366,7 +388,8 @@ function onButton_(parts, msg) {
   }
   if (kind === 'fb' && a === 'applied') {
     const res = recordApplication_(id, msg);
-    editButtons_(msg, [[{text: '✅ נרשמה הגשה', callback_data: 'fb:noop:0'}]]);
+    editButtons_(msg, [[{text: '✅ נרשמה הגשה', callback_data: 'fb:noop:0'},
+                        {text: '👋 פניתי למישהו', callback_data: 'out:ask:' + id}]]);
     if (res.existed) return send_(RLM + 'ההגשה ל' + res.row.company + ' כבר רשומה בגיליון.');
     logFeedback_(id, 'applied', '', res.row);
     return askVia_(id, res.row);
@@ -429,7 +452,80 @@ function done_(id) {
     '.\n\n' + RLM + '📝 רוצה להוסיף הערה? לחץ על "השב" בהודעה הזו וכתוב אותה כאן בטלגרם. לא חובה.\n' + RLM + 'קוד: note-' + id);
 }
 
+// ---------------------------------------------------------------- messages to people at the company
+
+/** A press on the jobs page: the job is known only by its row in the sent tab. */
+function onStart_(what, id) {
+  const job = readRow_(SENT, id);
+  if (!job) return send_(RLM + 'לא מצאתי את המשרה הזו בגיליון.');
+  if (what === 'out') return askPerson_(id);
+  const res = recordApplication_(id, {});
+  if (res.existed) return send_(RLM + 'ההגשה ל' + res.row.company + ' כבר רשומה בגיליון.');
+  logFeedback_(id, 'applied', '', res.row);
+  askVia_(id, res.row);
+}
+
+function askPerson_(id) {
+  const job = readRow_(SENT, id) || readRow_(APPS, id) || {};
+  const poster = String(job.poster || '').split(' | ')[0];
+  send_(RLM + '👋 למי פנית' + (job.company ? ' ב' + job.company : '') + '? כתוב את השם.' +
+    (poster ? '\n' + RLM + 'המשרה פורסמה על ידי ' + poster : '') + '\nout-' + id,
+    {reply_markup: {force_reply: true, input_field_placeholder: 'שם'}});
+}
+
+function recordOutreach_(jobId, person) {
+  const job = readRow_(SENT, jobId) || readRow_(APPS, jobId) || {};
+  appendRow_(OUTREACH, {id: 'o' + Date.now().toString(36), sent_at: today_(), person: person.slice(0, 200),
+    company: job.company, title: job.title, status: OUT_STATUS.sent, url: job.url, job_id: jobId});
+  send_(RLM + '✅ נרשם: פנית ל' + person.slice(0, 200) + (job.company ? ' ב' + job.company : '') +
+    '. אם לא תהיה תשובה, אזכיר לך בעוד ' + REMIND_AFTER_DAYS + ' ימים.');
+}
+
+/** One reminder for each message that got no answer within REMIND_AFTER_DAYS. */
+function remindOutreach_() {
+  const sh = sheet_(OUTREACH);
+  const last = sh.getLastRow();
+  if (last < 2) return;
+  const keys = keys_(OUTREACH);
+  sh.getRange(2, 1, last - 1, keys.length).getValues().forEach(v => {
+    const o = {};
+    keys.forEach((k, i) => { o[k] = v[i]; });
+    if (o.status !== OUT_STATUS.sent || o.reminded || !o.sent_at) return;
+    const sent = o.sent_at instanceof Date ? o.sent_at : new Date(o.sent_at + 'T00:00:00');
+    if (Date.now() - sent.getTime() < REMIND_AFTER_DAYS * 86400000) return;
+    const ok = send_(RLM + '⏰ פנית ל' + o.person + (o.company ? ' ב' + o.company : '') + ' לפני כמה ימים. הייתה תשובה?\n' + o.url,
+      {reply_markup: {inline_keyboard: [[{text: 'ענו לי', callback_data: 'out:yes:' + o.id},
+                                         {text: 'לא ענו', callback_data: 'out:no:' + o.id}]]}});
+    if (ok) setFields_(OUTREACH, o.id, {reminded: today_()});
+  });
+}
+
+/** The name and profile of whoever posted the job, when LinkedIn shows them. Kept only in this private sheet. */
+function savePoster_(job) {
+  const li = linkedinId_(job.url);
+  if (!li) return;
+  const d = linkedinPosting_(li);
+  if (d && d.poster) setFields_(SENT, job.job_id, {poster: d.poster});
+}
+
+/** Run by hand once: fills in who posted the LinkedIn jobs that are already in the sheet. */
+function fillPosters() {
+  const sh = sheet_(SENT);
+  const keys = keys_(SENT);
+  const col = k => keys.indexOf(k);
+  const until = Date.now() + 5 * 60 * 1000;  // a run may take 6 minutes
+  let n = 0;
+  sh.getRange(2, 1, Math.max(1, sh.getLastRow() - 1), keys.length).getValues().forEach(v => {
+    if (Date.now() > until || !v[0] || v[col('poster')] || v[col('applied')] || v[col('feedback')]) return;
+    if (!linkedinId_(v[col('url')])) return;
+    savePoster_({job_id: v[0], url: v[col('url')]});
+    n++;
+  });
+  Logger.log('Checked ' + n + ' LinkedIn jobs.');
+}
+
 function onAnswer_(field, id, text) {
+  if (field === 'out') return recordOutreach_(id, text);
   if (field === 'via') {
     const row = readRow_(APPS, id) || {};
     const base = String(row.via || '').split(':')[0];
@@ -581,8 +677,16 @@ function linkedinPosting_(id) {
     company: grab(/topcard__org-name-link[^>]*>([\s\S]*?)<\/a>/),
     location: grab(/topcard__flavor--bullet[^>]*>([\s\S]*?)<\/span>/),
     description: grab(/show-more-less-html__markup[^>]*>([\s\S]*?)<\/div>/),
+    poster: poster_(h),
     closed: /no longer accepting applications/i.test(h) || /closed-job/.test(h),
   };
+}
+
+function poster_(html) {
+  const at = html.indexOf('class="message-the-recruiter"');
+  if (at < 0) return '';
+  const x = /href="(https:\/\/[a-z.]*linkedin\.com\/in\/[^"?]+)[^>]*>([\s\S]*?)<\/a>/.exec(html.slice(at, at + 4000));
+  return x && text_(x[2]) ? text_(x[2]) + ' | ' + x[1] : '';
 }
 
 function fetchDescription_(url) {
@@ -614,6 +718,7 @@ function pageInfo_(url) {
 // ---------------------------------------------------------------- is the posting still up?
 
 function checkOnline() {
+  remindOutreach_();
   const sh = sheet_(APPS);
   const last = sh.getLastRow();
   if (last < 2) return;
