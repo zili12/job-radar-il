@@ -1868,5 +1868,27 @@
     ],
     "posted": "2026-12-22",
     "job_id": "81f315ef4f224681"
+  },
+  {
+    "company": "BizTalent",
+    "title": "Full-Stack Developer",
+    "referral_contact": "LinkedIn",
+    "referral_type": "LinkedIn",
+    "location": "Tel Aviv",
+    "url": "https://www.linkedin.com/jobs/view/4503576691/",
+    "experience": "3+ years full-stack",
+    "discovered_at": "2026-12-23T07:21:48.245366",
+    "source": "linkedin",
+    "match_score": 63,
+    "match_reason": "יש לך התאמה טובה ב-React, TypeScript, PostgreSQL, Docker וכלי AI, אבל נדרשות 3+ שנות ניסיון (לך כ-1.5) וה-backend כתוב ב-Go, שאין לך בו ניסיון.",
+    "score_breakdown": [
+      "דורש 3 שנים +0",
+      "סטאק תואם חלקית +5",
+      "פול סטאק בכותרת +15",
+      "עבודה עם כלי בינה מלאכותית +3",
+      "סיכוי נמוך לזימון -10"
+    ],
+    "posted": "2026-12-23",
+    "job_id": "735044278db38222"
   }
 ]
