@@ -1890,5 +1890,27 @@
     ],
     "posted": "2026-12-23",
     "job_id": "735044278db38222"
+  },
+  {
+    "company": "Global1SIM",
+    "title": "Full Stack Developer",
+    "referral_contact": "LinkedIn",
+    "referral_type": "LinkedIn",
+    "location": "Kiryat Ono",
+    "url": "https://www.linkedin.com/jobs/view/4503802967/",
+    "experience": "Entry level, Full Stack experience (years not stated)",
+    "discovered_at": "2026-12-23T13:07:00.983372",
+    "source": "linkedin",
+    "match_score": 83,
+    "match_reason": "יש לך ניסיון ב-Full Stack, ב-APIs, במסדי נתונים וב-Claude Code שנדרש כחובה, אבל חסר לך ניסיון ב-.NET, ב-C# וב-SQL Server, שמוגדר כיתרון משמעותי.",
+    "score_breakdown": [
+      "שנים לא צוינו +5",
+      "סטאק תואם חלקית +5",
+      "פול סטאק בכותרת +15",
+      "עבודה עם כלי בינה מלאכותית +3",
+      "סיכוי גבוה לזימון +5"
+    ],
+    "posted": "2026-12-23",
+    "job_id": "3f6f471babfba797"
   }
 ]
