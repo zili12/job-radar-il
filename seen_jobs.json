@@ -2042,5 +2042,28 @@
     ],
     "posted": "2026-12-24",
     "job_id": "f4a8e22f1b99f3b3"
+  },
+  {
+    "company": "KPMG Israel",
+    "title": "Full-Stack Developer - AI & Financial Systems",
+    "referral_contact": "LinkedIn",
+    "referral_type": "LinkedIn",
+    "location": "Tel Aviv",
+    "url": "https://www.linkedin.com/jobs/view/4505203336/",
+    "experience": "3-5 years",
+    "discovered_at": "2026-12-24T15:37:10.984976",
+    "source": "linkedin",
+    "match_score": 76,
+    "match_reason": "יש לך התאמה טובה ב-Python, Django ו-React ועניין ב-AI, אבל חסרים לך רקע פיננסי או חשבונאי ונדרשות 3 שנות ניסיון לעומת כ-1.5 שלך.",
+    "score_breakdown": [
+      "דורש 3 שנים +0",
+      "סטאק תואם +15",
+      "חסר כחובה: Finance/Accounting background -6",
+      "פול סטאק בכותרת +15",
+      "בונה מוצר בינה מלאכותית +12",
+      "סיכוי נמוך לזימון -10"
+    ],
+    "posted": "2026-12-24",
+    "job_id": "a8ddd19de7f1a76e"
   }
 ]
