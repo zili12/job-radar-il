@@ -1933,5 +1933,25 @@
     ],
     "posted": "2026-12-24",
     "job_id": "3dde5b335bacd9b7"
+  },
+  {
+    "company": "Aman Group",
+    "title": "מפתח/ת Full Stack",
+    "referral_contact": "הגשה ישירה באתר (ללא רפרל)",
+    "referral_type": "הגשה ישירה",
+    "location": "Jerusalem",
+    "url": "https://www.aman.co.il/careers/%d7%a4%d7%99%d7%aa%d7%95%d7%97-%d7%aa%d7%95%d7%9b%d7%a0%d7%94/%d7%9e%d7%a4%d7%aa%d7%97-%d7%aa-full-stack/",
+    "experience": "2+ years",
+    "discovered_at": "2026-12-24T06:51:42.289184",
+    "source": "career_page",
+    "match_score": 80,
+    "match_reason": "יש לך ניסיון Full Stack במערכות Web, אבל נדרשות מעל שנתיים ניסיון (לך כ-1.5), חסר לך ניסיון ב-ASP.NET Core וב-Angular שמופיעים כיתרון, ונדרשת זמינות 24/7.",
+    "score_breakdown": [
+      "דורש 2 שנים +10",
+      "סטאק תואם חלקית +5",
+      "פול סטאק בכותרת +15"
+    ],
+    "posted": "",
+    "job_id": "7c93cb55f0f1b9c2"
   }
 ]
