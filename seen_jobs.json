@@ -1953,5 +1953,27 @@
     ],
     "posted": "",
     "job_id": "7c93cb55f0f1b9c2"
+  },
+  {
+    "company": "JY",
+    "title": "Technical Co-Founder & CTO (Full Stack)",
+    "referral_contact": "LinkedIn",
+    "referral_type": "LinkedIn",
+    "location": "Tel Aviv",
+    "url": "https://www.linkedin.com/jobs/view/4503891478/",
+    "experience": "Not stated; proven 0-to-1 product experience required",
+    "discovered_at": "2026-12-24T10:21:47.273513",
+    "source": "linkedin",
+    "match_score": 87,
+    "match_reason": "ניסיון ה-Full Stack, ה-AWS והמערכות מרובות-הדיירים שלך מתאים, אבל חסר לך ניסיון מוכח בבניית מוצר מאפס עד ללקוחות ובהובלה טכנולוגית, וזהו תפקיד מייסד-שותף תמורת מניות בלבד, ללא שכר.",
+    "score_breakdown": [
+      "שנים לא צוינו +5",
+      "סטאק תואם +15",
+      "פול סטאק בכותרת +15",
+      "בונה מוצר בינה מלאכותית +12",
+      "סיכוי נמוך לזימון -10"
+    ],
+    "posted": "2026-12-24",
+    "job_id": "dd90cc0c9b6a444a"
   }
 ]
