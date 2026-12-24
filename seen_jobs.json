@@ -2020,5 +2020,27 @@
     ],
     "posted": "2026-12-24",
     "job_id": "f68dd4615c17db2f"
+  },
+  {
+    "company": "Ashley Digital",
+    "title": "Fullstack Engineer",
+    "referral_contact": "LinkedIn",
+    "referral_type": "LinkedIn",
+    "location": "Tel Aviv",
+    "url": "https://www.linkedin.com/jobs/view/4480721047/",
+    "experience": "3+ years Node.js/TypeScript and React",
+    "discovered_at": "2026-12-24T13:21:30.566130",
+    "source": "linkedin",
+    "match_score": 73,
+    "match_reason": "יש לך התאמה טובה ב-Node.js, TypeScript, React ו-MongoDB, אבל נדרשות 3+ שנות ניסיון (לך כ-1.5), וחסר לך ניסיון במערכות מבוססות אירועים (יתרון משמעותי) וב-Scala, שמופיעה בתיאור העבודה.",
+    "score_breakdown": [
+      "דורש 3 שנים +0",
+      "סטאק תואם +15",
+      "פול סטאק בכותרת +15",
+      "עבודה עם כלי בינה מלאכותית +3",
+      "סיכוי נמוך לזימון -10"
+    ],
+    "posted": "2026-12-24",
+    "job_id": "f4a8e22f1b99f3b3"
   }
 ]
