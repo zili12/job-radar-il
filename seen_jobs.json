@@ -1998,5 +1998,27 @@
     ],
     "posted": "2026-12-24",
     "job_id": "7600eca1fb44b111"
+  },
+  {
+    "company": "Helfy",
+    "title": "Junior AI Full Stack Developer",
+    "referral_contact": "LinkedIn",
+    "referral_type": "LinkedIn",
+    "location": "Herzliya",
+    "url": "https://www.linkedin.com/jobs/view/4506179011/",
+    "experience": "Junior, years not specified",
+    "discovered_at": "2026-12-24T12:08:21.144168",
+    "source": "linkedin",
+    "match_score": 100,
+    "match_reason": "יש לך התאמה חזקה ב-Node.js, React ו-Git, תואר במדעי המחשב וניסיון בכלי AI, ולא נראה שחסרה לך דרישת חובה מרכזית.",
+    "score_breakdown": [
+      "שנים לא צוינו +5",
+      "סטאק תואם +15",
+      "פול סטאק בכותרת +15",
+      "בונה מוצר בינה מלאכותית +12",
+      "סיכוי גבוה לזימון +5"
+    ],
+    "posted": "2026-12-24",
+    "job_id": "f68dd4615c17db2f"
   }
 ]
