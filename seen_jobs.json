@@ -1912,5 +1912,26 @@
     ],
     "posted": "2026-12-23",
     "job_id": "3f6f471babfba797"
+  },
+  {
+    "company": "WorldQuant",
+    "title": "Quantitative Developer",
+    "referral_contact": "LinkedIn",
+    "referral_type": "LinkedIn",
+    "location": "Ramat Gan",
+    "url": "https://www.linkedin.com/jobs/view/4506132126/",
+    "experience": "3-8 years in software engineering",
+    "discovered_at": "2026-12-24T05:08:30.044794",
+    "source": "linkedin",
+    "match_score": 67,
+    "match_reason": "יש לך Python, Linux, CI/CD וזיקה לכלי AI, אבל חסרות לך שנות ניסיון ביחס לדרישת המינימום של 3 שנים, והסינון צפוי להיות תחרותי מאוד.",
+    "score_breakdown": [
+      "דורש 3 שנים +0",
+      "סטאק תואם +15",
+      "בונה מוצר בינה מלאכותית +12",
+      "סיכוי נמוך לזימון -10"
+    ],
+    "posted": "2026-12-24",
+    "job_id": "3dde5b335bacd9b7"
   }
 ]
