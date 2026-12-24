@@ -1975,5 +1975,28 @@
     ],
     "posted": "2026-12-24",
     "job_id": "dd90cc0c9b6a444a"
+  },
+  {
+    "company": "Elbit Systems Israel",
+    "title": "AI Developer",
+    "referral_contact": "LinkedIn",
+    "referral_type": "LinkedIn",
+    "location": "Ramat HaSharon",
+    "url": "https://www.linkedin.com/jobs/view/4503898718/",
+    "experience": "3+ years",
+    "discovered_at": "2026-12-24T11:22:13.130935",
+    "source": "linkedin",
+    "match_score": 60,
+    "match_reason": "יש לך התאמה טובה ב-Python, ב-TypeScript ובפיתוח Full-Stack, אבל חסרים לך ניסיון מוכח עם LLM APIs ו-RAG וכ-1.5 שנות ניסיון מתוך ה-3 הנדרשות.",
+    "score_breakdown": [
+      "דורש 3 שנים +0",
+      "סטאק תואם +15",
+      "חסר כחובה: LLM APIs, RAG -12",
+      "פול סטאק בתיאור +5",
+      "בונה מוצר בינה מלאכותית +12",
+      "סיכוי נמוך לזימון -10"
+    ],
+    "posted": "2026-12-24",
+    "job_id": "7600eca1fb44b111"
   }
 ]
