@@ -2065,5 +2065,26 @@
     ],
     "posted": "2026-12-24",
     "job_id": "a8ddd19de7f1a76e"
+  },
+  {
+    "company": "New Finance",
+    "title": "Junior Software Engineer",
+    "referral_contact": "LinkedIn",
+    "referral_type": "LinkedIn",
+    "location": "Tel Aviv / Haifa",
+    "url": "https://www.linkedin.com/jobs/view/4504210931/",
+    "experience": "Junior / entry level, B.Sc. required",
+    "discovered_at": "2026-12-24T17:09:13.875191",
+    "source": "linkedin",
+    "match_score": 80,
+    "match_reason": "יש לך Python, React, PostgreSQL, AWS ותואר B.Sc. במדעי המחשב, כך שלא חסרה לך אף דרישת חובה במשרת הג'וניור הזו (כדאי לצרף גיליון ציונים).",
+    "score_breakdown": [
+      "שנים לא צוינו +5",
+      "סטאק תואם +15",
+      "פול סטאק בתיאור +5",
+      "סיכוי גבוה לזימון +5"
+    ],
+    "posted": "2026-12-24",
+    "job_id": "db3e4e8506d3ef2f"
   }
 ]
