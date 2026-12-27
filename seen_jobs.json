@@ -2127,5 +2127,27 @@
     ],
     "posted": "2026-12-27",
     "job_id": "54ff2e6ed5e60ad1"
+  },
+  {
+    "company": "Moveo Group",
+    "title": "Full Stack Developer (React + NodeJS)",
+    "referral_contact": "LinkedIn",
+    "referral_type": "LinkedIn",
+    "location": "Tel Aviv",
+    "url": "https://www.linkedin.com/jobs/view/4504725948/",
+    "experience": "3+ years Fullstack",
+    "discovered_at": "2026-12-27T16:06:47.666944",
+    "source": "linkedin",
+    "match_score": 65,
+    "match_reason": "יש לך התאמה חזקה ב-React, Node.js, TypeScript ו-Claude Code והיכרות קודמת עם Moveo, אבל חסרים לך ותק (נדרשות 3+ שנים) וניסיון ב-Micro-Frontends, ב-OpenShift וב-Figma.",
+    "score_breakdown": [
+      "דורש 3 שנים +0",
+      "סטאק תואם +15",
+      "חסר כחובה: Micro-Frontends, OpenShift, Figma -18",
+      "פול סטאק בכותרת +15",
+      "עבודה עם כלי בינה מלאכותית +3"
+    ],
+    "posted": "2026-12-27",
+    "job_id": "7bc90a8d22c25f5d"
   }
 ]
