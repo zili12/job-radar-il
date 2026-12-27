@@ -84,6 +84,7 @@ def _buttons(job_id):
         {"text": VERDICT_LABELS["bad"], "callback_data": f"fb:bad:{job_id}"},
         {"text": VERDICT_LABELS["applied"], "callback_data": f"fb:applied:{job_id}"},
     ], [
+        {"text": "👋 פניתי למישהו", "callback_data": f"out:ask:{job_id}"},
         {"text": VERDICT_LABELS["closed"], "callback_data": f"fb:closed:{job_id}"},
     ]]}
 

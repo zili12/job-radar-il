@@ -32,6 +32,10 @@ jobs:
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
+        with:
+          # A queued run would otherwise check out main as it was when the run was created,
+          # miss what the run before it saved, and send the same jobs again.
+          ref: main
 
       - name: Set up Python
         uses: actions/setup-python@v5

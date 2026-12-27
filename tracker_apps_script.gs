@@ -7,11 +7,14 @@
  *       a CV file      -> saved to the Drive folder "קורות חיים שנשלחו", linked in the row.
  *       a job link     -> a row for a job you found yourself.
  *       👍 / 👎         -> the "משוב" tab.
+ *       "פניתי למישהו"  -> asks who, a row in the "פניות" tab, and a reminder after a few days.
  *   - doPost() receives the jobs the crawler sent ("register") into the "משרות שנשלחו" tab,
  *     so the sheet knows every job's details and full description.
  *   - dispatchScan() runs every 15 minutes, 07:00-23:00 Israel time, and starts the crawler on
  *     GitHub (GitHub's own schedule fires only a few times a day).
- *   - checkOnline() runs daily and marks applications whose job posting was taken down.
+ *   - checkOnline() runs daily and marks applications whose job posting was taken down,
+ *     and jobs not applied to yet that have closed.
+ *   - readInbox_() runs with poll() and records what was pressed on the private jobs page.
  *
  * Setup (once): paste this file, save, run setup() and authorize. Then, in Project Settings >
  * Script properties, add TG_TOKEN (the bot token), TG_CHAT (your chat id) and, for the 15-minute
@@ -27,6 +30,7 @@ const TZ = 'Asia/Jerusalem';
 const SCAN_HOURS = [7, 23];          // first and last hour (inclusive) for the 15-minute scans
 const FULL_SCAN_HOURS = [9, 14, 19]; // the first dispatch in these hours is a full scan
 const CV_FOLDER_NAME = 'קורות חיים שנשלחו';
+const INBOX_NAME = 'פעולות מהעמוד';  // inside the CV folder: the jobs page leaves its actions here
 const DESCRIPTION_MAX = 45000;       // a cell holds 50k characters
 
 const APPS = {
@@ -44,26 +48,33 @@ const SENT = {
     ['job_id', 'מזהה'], ['sent_at', 'נשלחה'], ['kind', 'סוג'], ['company', 'חברה'], ['title', 'משרה'],
     ['url', 'קישור'], ['source', 'מקור'], ['score', 'ציון'], ['location', 'מיקום'], ['posted', 'פורסמה'],
     ['applied', 'הגשתי'], ['feedback', 'משוב'], ['reason', 'למה מתאים'], ['breakdown', 'פירוט ציון'],
-    ['description', 'תיאור המשרה'],
+    ['description', 'תיאור המשרה'], ['poster', 'מפרסם'],
   ],
 };
 const FEEDBACK = {
   name: 'משוב',
   cols: [['ts', 'זמן'], ['job_id', 'מזהה'], ['company', 'חברה'], ['title', 'משרה'], ['verdict', 'משוב'], ['comment', 'הערה']],
 };
+const OUTREACH = {
+  name: 'פניות',
+  cols: [['id', 'מזהה'], ['sent_at', 'תאריך פנייה'], ['person', 'למי'], ['company', 'חברה'], ['title', 'משרה'],
+    ['status', 'סטטוס'], ['reminded', 'תזכורת'], ['url', 'קישור'], ['job_id', 'מזהה משרה']],
+};
+const OUT_STATUS = {sent: 'נשלחה', yes: 'ענו', no: 'לא ענו'};
+const REMIND_AFTER_DAYS = 4;
 const STATUSES = ['הוגש', 'בבדיקה', 'ראיון טלפוני', 'ראיון', 'מטלת בית', 'הצעה', 'נדחיתי', 'ויתרתי', 'המשרה ירדה'];
 const CLOSED_STATUSES = ['הצעה', 'נדחיתי', 'ויתרתי', 'המשרה ירדה'];
 const VIA = {direct: 'ישירות באתר החברה', linkedin: 'דרך לינקדאין', friend: 'חבר או מכיר', agency: 'חברת השמה', other: 'אחר'};
 const VIA_NEEDS_NAME = ['friend', 'agency', 'other'];
 const VERDICTS = {good: '👍 מתאים', bad: '👎 לא מתאים', applied: '✅ הגשתי', closed: '🚫 נסגרה'};
 const CLOSED_WORDS = ['נסגרה', 'סגורה', 'נסגר', 'סגור'];
-const TAG = /\b(via|cv|note)-([0-9a-zA-Z]{6,24})\b/;
+const TAG = /\b(via|cv|note|out)-([0-9a-zA-Z]{6,24})\b/;
 const RLM = '‏';
 
 // ---------------------------------------------------------------- setup
 
 function setup() {
-  [APPS, SENT, FEEDBACK].forEach(sheet_);
+  [APPS, SENT, FEEDBACK, OUTREACH].forEach(sheet_);
   const p = props_();
   if (!p.getProperty('TOKEN')) {
     p.setProperty('TOKEN', Utilities.getUuid().replace(/-/g, '') + Utilities.getUuid().replace(/-/g, ''));
@@ -187,6 +198,7 @@ function doPost(e) {
   if (!body.token || body.token !== props_().getProperty('TOKEN')) return out_({ok: false, error: 'auth'});
   const lock = LockService.getScriptLock();
   lock.waitLock(30000);
+  let added = [], count = 0;
   try {
     if (body.action === 'register') {
       const sh = sheet_(SENT);
@@ -196,12 +208,16 @@ function doPost(e) {
       const rows = (body.jobs || []).filter(j => j.job_id && !have.has(String(j.job_id)))
         .map(j => keys.map(k => safe_(j[k])));
       if (rows.length) sh.getRange(sh.getLastRow() + 1, 1, rows.length, keys.length).setValues(rows);
-      return out_({ok: true, added: rows.length});
+      count = rows.length;
+      added = rows.slice(0, 15).map(r => ({job_id: r[0], url: r[keys.indexOf('url')]}));
+    } else {
+      return out_({ok: false, error: 'unknown action'});
     }
-    return out_({ok: false, error: 'unknown action'});
   } finally {
     lock.releaseLock();
   }
+  added.forEach(savePoster_);
+  return out_({ok: true, added: count});
 }
 
 // ---------------------------------------------------------------- Telegram
@@ -280,9 +296,10 @@ function webhookInfo() {
 function poll() {
   const p = props_();
   if (!p.getProperty('TG_TOKEN') || !p.getProperty('TG_CHAT')) return;
-  if (p.getProperty('TG_WEBHOOK')) return;
   const lock = LockService.getScriptLock();
   if (!lock.tryLock(2000)) return;
+  try { readInbox_(); } catch (err) { console.error('inbox: ' + err); }
+  if (p.getProperty('TG_WEBHOOK')) return lock.releaseLock();
   try {
     const offset = Number(p.getProperty('TG_OFFSET') || 0);
     const payload = {timeout: 0, allowed_updates: ['callback_query', 'message']};
@@ -294,6 +311,77 @@ function poll() {
     });
   } finally {
     lock.releaseLock();
+  }
+}
+
+// ---------------------------------------------------------------- actions from the jobs page
+
+// The page cannot write to this sheet, so it saves each action as a small JSON file in a
+// private Drive folder. poll() reads the folder every minute and moves handled files to the trash.
+function readInbox_() {
+  const p = props_();
+  let box = null;
+  const known = p.getProperty('INBOX_ID');
+  if (known) { try { box = DriveApp.getFolderById(known); } catch (err) { box = null; } }
+  if (!box) {
+    const parent = cvFolder_();
+    const found = parent.getFoldersByName(INBOX_NAME);
+    box = found.hasNext() ? found.next() : parent.createFolder(INBOX_NAME);
+    p.setProperty('INBOX_ID', box.getId());
+  }
+  const files = box.getFiles();
+  const list = [];
+  while (files.hasNext() && list.length < 40) list.push(files.next());
+  list.filter(f => /^action-\d+-[a-z0-9]+\.json$/.test(f.getName()))
+    .sort((a, b) => (a.getName() < b.getName() ? -1 : 1))
+    .forEach(f => {
+      try {
+        if (f.getSize() < 20000) JSON.parse(f.getBlob().getDataAsString('UTF-8')).actions.slice(0, 50).forEach(onAction_);
+      } catch (err) { console.error('inbox ' + f.getName() + ': ' + err); }
+      f.setTrashed(true);
+    });
+}
+
+function onAction_(a) {
+  const id = String(a.id || '');
+  if (!/^[0-9a-zA-Z]{6,24}$/.test(id)) return;
+  const str = (v, n) => String(v || '').slice(0, n);
+  if (a.do === 'applied') {
+    const res = recordApplication_(id, {});
+    const f = {};
+    if (a.via) f.via = str(a.via, 300);
+    if (a.cv) f.cv = str(a.cv, 300);
+    if (/^https:\/\/(drive|docs)\.google\.com\//.test(a.cv_file || '')) f.cv_file = a.copy ? cvCopy_(a.cv_file, res.row) : str(a.cv_file, 300);
+    if (a.notes) f.notes = str(a.notes, 1000);
+    setFields_(APPS, id, f);
+    if (!res.existed) logFeedback_(id, 'applied', 'מהעמוד', res.row);
+  } else if (a.do === 'status') {
+    if (STATUSES.indexOf(a.status) >= 0) setFields_(APPS, id, {status: a.status});
+  } else if (a.do === 'notes') {
+    setFields_(APPS, id, {notes: str(a.notes, 1000)});
+  } else if (a.do === 'bad') {
+    logFeedback_(id, 'bad', str(a.notes, 500));
+    setFields_(SENT, id, {feedback: VERDICTS.bad});
+  } else if (a.do === 'closed') {
+    markClosed_(id);
+  } else if (a.do === 'back') {
+    setFields_(SENT, id, {feedback: ''});
+  } else if (a.do === 'out' && a.person) {
+    recordOutreach_(id, str(a.person, 200), true);
+  } else if (a.do === 'outstatus' && OUT_STATUS[a.status]) {
+    setFields_(OUTREACH, id, {status: OUT_STATUS[a.status]});
+  }
+}
+
+/** A general CV may be edited later, so the application keeps a copy of the version that was sent. */
+function cvCopy_(url, row) {
+  try {
+    const src = DriveApp.getFileById(/\/d\/([\w-]+)/.exec(url)[1]);
+    const name = [today_(), row.company, row.title].filter(Boolean).join(' - ').replace(/[\\/:*?"<>|]/g, ' ').slice(0, 150);
+    return src.makeCopy(name + '.pdf', cvFolder_()).getUrl();
+  } catch (err) {
+    console.warn('cv copy: ' + err);
+    return url;
   }
 }
 
@@ -312,6 +400,9 @@ function handle_(u, chat) {
   if (m.document || (m.photo && m.photo.length)) return onFile_(m, replied);
   const text = String(m.text || '').trim();
   if (!text) return;
+  // The jobs page links to t.me/<bot>?start=applied-<id> or out-<id>, which arrives as "/start ...".
+  const start = /^\/start (applied|out)-([0-9a-zA-Z]{6,24})$/.exec(text);
+  if (start) return onStart_(start[1], start[2]);
   if (text === '/start' || text === '/help') return send_(help_());
   const tag = TAG.exec(replied.text || '');
   if (tag) return onAnswer_(tag[1], tag[2], text);
@@ -334,6 +425,7 @@ function help_() {
     RLM + '✅ ללחוץ "הגשתי" על משרה, והיא נרשמת בגיליון.',
     RLM + '🔗 לשלוח קישור למשרה שמצאת לבד, והיא נרשמת כהגשה.',
     RLM + '🚫 ללחוץ "נסגרה" על משרה שכבר אי אפשר להגיש אליה. ההודעה נמחקת. בהודעות בלי הכפתור: להשיב עליהן במילה נסגרה.',
+    RLM + '👋 ללחוץ "פניתי למישהו" אחרי ששלחת הודעה בלינקדאין. אזכיר לך אחרי ' + REMIND_AFTER_DAYS + ' ימים.',
     RLM + '📎 לשלוח קובץ קורות חיים בתשובה לשאלה, והוא נשמר בדרייב.',
     RLM + '📊 הגיליון: ' + SpreadsheetApp.getActiveSpreadsheet().getUrl(),
   ].join('\n');
@@ -351,6 +443,11 @@ function jobIdFromMarkup_(msg) {
 function onButton_(parts, msg) {
   const kind = parts[0], a = parts[1], id = parts[2];
   if (!id || id === '0') return;
+  if (kind === 'out' && a === 'ask') return askPerson_(id);
+  if (kind === 'out' && (a === 'yes' || a === 'no')) {
+    setFields_(OUTREACH, id, {status: OUT_STATUS[a]});
+    return editButtons_(msg, [[{text: 'נרשם: ' + OUT_STATUS[a], callback_data: 'fb:noop:0'}]]);
+  }
   if (kind === 'fb' && (a === 'good' || a === 'bad')) {
     logFeedback_(id, a, '');
     setFields_(SENT, id, {feedback: VERDICTS[a]});
@@ -366,7 +463,8 @@ function onButton_(parts, msg) {
   }
   if (kind === 'fb' && a === 'applied') {
     const res = recordApplication_(id, msg);
-    editButtons_(msg, [[{text: '✅ נרשמה הגשה', callback_data: 'fb:noop:0'}]]);
+    editButtons_(msg, [[{text: '✅ נרשמה הגשה', callback_data: 'fb:noop:0'},
+                        {text: '👋 פניתי למישהו', callback_data: 'out:ask:' + id}]]);
     if (res.existed) return send_(RLM + 'ההגשה ל' + res.row.company + ' כבר רשומה בגיליון.');
     logFeedback_(id, 'applied', '', res.row);
     return askVia_(id, res.row);
@@ -429,7 +527,81 @@ function done_(id) {
     '.\n\n' + RLM + '📝 רוצה להוסיף הערה? לחץ על "השב" בהודעה הזו וכתוב אותה כאן בטלגרם. לא חובה.\n' + RLM + 'קוד: note-' + id);
 }
 
+// ---------------------------------------------------------------- messages to people at the company
+
+/** A press on the jobs page: the job is known only by its row in the sent tab. */
+function onStart_(what, id) {
+  const job = readRow_(SENT, id);
+  if (!job) return send_(RLM + 'לא מצאתי את המשרה הזו בגיליון.');
+  if (what === 'out') return askPerson_(id);
+  const res = recordApplication_(id, {});
+  if (res.existed) return send_(RLM + 'ההגשה ל' + res.row.company + ' כבר רשומה בגיליון.');
+  logFeedback_(id, 'applied', '', res.row);
+  askVia_(id, res.row);
+}
+
+function askPerson_(id) {
+  const job = readRow_(SENT, id) || readRow_(APPS, id) || {};
+  const poster = String(job.poster || '').split(' | ')[0];
+  send_(RLM + '👋 למי פנית' + (job.company ? ' ב' + job.company : '') + '? כתוב את השם.' +
+    (poster ? '\n' + RLM + 'המשרה פורסמה על ידי ' + poster : '') + '\nout-' + id,
+    {reply_markup: {force_reply: true, input_field_placeholder: 'שם'}});
+}
+
+function recordOutreach_(jobId, person, quiet) {
+  const job = readRow_(SENT, jobId) || readRow_(APPS, jobId) || {};
+  appendRow_(OUTREACH, {id: 'o' + Date.now().toString(36), sent_at: today_(), person: person.slice(0, 200),
+    company: job.company, title: job.title, status: OUT_STATUS.sent, url: job.url, job_id: jobId});
+  if (quiet) return;
+  send_(RLM + '✅ נרשם: פנית ל' + person.slice(0, 200) + (job.company ? ' ב' + job.company : '') +
+    '. אם לא תהיה תשובה, אזכיר לך בעוד ' + REMIND_AFTER_DAYS + ' ימים.');
+}
+
+/** One reminder for each message that got no answer within REMIND_AFTER_DAYS. */
+function remindOutreach_() {
+  const sh = sheet_(OUTREACH);
+  const last = sh.getLastRow();
+  if (last < 2) return;
+  const keys = keys_(OUTREACH);
+  sh.getRange(2, 1, last - 1, keys.length).getValues().forEach(v => {
+    const o = {};
+    keys.forEach((k, i) => { o[k] = v[i]; });
+    if (o.status !== OUT_STATUS.sent || o.reminded || !o.sent_at) return;
+    const sent = o.sent_at instanceof Date ? o.sent_at : new Date(o.sent_at + 'T00:00:00');
+    if (Date.now() - sent.getTime() < REMIND_AFTER_DAYS * 86400000) return;
+    const ok = send_(RLM + '⏰ פנית ל' + o.person + (o.company ? ' ב' + o.company : '') + ' לפני כמה ימים. הייתה תשובה?\n' + o.url,
+      {reply_markup: {inline_keyboard: [[{text: 'ענו לי', callback_data: 'out:yes:' + o.id},
+                                         {text: 'לא ענו', callback_data: 'out:no:' + o.id}]]}});
+    if (ok) setFields_(OUTREACH, o.id, {reminded: today_()});
+  });
+}
+
+/** The name and profile of whoever posted the job, when LinkedIn shows them. Kept only in this private sheet. */
+function savePoster_(job) {
+  const li = linkedinId_(job.url);
+  if (!li) return;
+  const d = linkedinPosting_(li);
+  if (d && d.poster) setFields_(SENT, job.job_id, {poster: d.poster});
+}
+
+/** Run by hand once: fills in who posted the LinkedIn jobs that are already in the sheet. */
+function fillPosters() {
+  const sh = sheet_(SENT);
+  const keys = keys_(SENT);
+  const col = k => keys.indexOf(k);
+  const until = Date.now() + 5 * 60 * 1000;  // a run may take 6 minutes
+  let n = 0;
+  sh.getRange(2, 1, Math.max(1, sh.getLastRow() - 1), keys.length).getValues().forEach(v => {
+    if (Date.now() > until || !v[0] || v[col('poster')] || v[col('applied')] || v[col('feedback')]) return;
+    if (!linkedinId_(v[col('url')])) return;
+    savePoster_({job_id: v[0], url: v[col('url')]});
+    n++;
+  });
+  Logger.log('Checked ' + n + ' LinkedIn jobs.');
+}
+
 function onAnswer_(field, id, text) {
+  if (field === 'out') return recordOutreach_(id, text);
   if (field === 'via') {
     const row = readRow_(APPS, id) || {};
     const base = String(row.via || '').split(':')[0];
@@ -581,8 +753,16 @@ function linkedinPosting_(id) {
     company: grab(/topcard__org-name-link[^>]*>([\s\S]*?)<\/a>/),
     location: grab(/topcard__flavor--bullet[^>]*>([\s\S]*?)<\/span>/),
     description: grab(/show-more-less-html__markup[^>]*>([\s\S]*?)<\/div>/),
+    poster: poster_(h),
     closed: /no longer accepting applications/i.test(h) || /closed-job/.test(h),
   };
+}
+
+function poster_(html) {
+  const at = html.indexOf('class="message-the-recruiter"');
+  if (at < 0) return '';
+  const x = /href="(https:\/\/[a-z.]*linkedin\.com\/in\/[^"?]+)[^>]*>([\s\S]*?)<\/a>/.exec(html.slice(at, at + 4000));
+  return x && text_(x[2]) ? text_(x[2]) + ' | ' + x[1] : '';
 }
 
 function fetchDescription_(url) {
@@ -613,7 +793,37 @@ function pageInfo_(url) {
 
 // ---------------------------------------------------------------- is the posting still up?
 
+/** Jobs not applied to yet: marks the ones that closed, and fills in a missing description or poster. */
+function checkOpenJobs_() {
+  const sh = sheet_(SENT);
+  const last = sh.getLastRow();
+  if (last < 2) return;
+  const keys = keys_(SENT);
+  const until = Date.now() + 3 * 60 * 1000;  // the whole daily run may take 6 minutes
+  const put = (row, k, v) => sh.getRange(row, keys.indexOf(k) + 1).setValue(safe_(v));
+  const data = sh.getRange(2, 1, last - 1, keys.length).getValues();
+  for (let i = data.length - 1; i >= 0 && Date.now() < until; i--) {
+    const j = {};
+    keys.forEach((k, n) => { j[k] = data[i][n]; });
+    if (!j.job_id || !j.url || j.applied || (j.feedback && j.feedback !== VERDICTS.good)) continue;
+    let down = false;
+    if (linkedinId_(j.url)) {
+      const d = linkedinPosting_(linkedinId_(j.url));
+      if (!d) continue;
+      down = d.closed;
+      if (!j.description && d.description) put(i + 2, 'description', d.description);
+      if (!j.poster && d.poster) put(i + 2, 'poster', d.poster);
+    } else {
+      const r = fetchHtml_(j.url);
+      down = r.code === 404 || r.code === 410;
+    }
+    if (down) put(i + 2, 'feedback', VERDICTS.closed + ' (בדיקה יומית ' + today_() + ')');
+  }
+}
+
 function checkOnline() {
+  remindOutreach_();
+  checkOpenJobs_();
   const sh = sheet_(APPS);
   const last = sh.getLastRow();
   if (last < 2) return;
