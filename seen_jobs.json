@@ -2106,5 +2106,26 @@
     ],
     "posted": "2026-12-27",
     "job_id": "243553e95872aca4"
+  },
+  {
+    "company": "Upwind Security",
+    "title": "Full Stack Engineer",
+    "referral_contact": "LinkedIn",
+    "referral_type": "LinkedIn",
+    "location": "Ramat Gan",
+    "url": "https://www.linkedin.com/jobs/view/4506644442/",
+    "experience": "3+ years",
+    "discovered_at": "2026-12-27T11:21:32.023720",
+    "source": "linkedin",
+    "match_score": 60,
+    "match_reason": "יש לך התאמה טובה ב-React, TypeScript ו-CI/CD, אבל נדרשות 3+ שנות ניסיון לעומת כ-1.5 שיש לך, וחסר לך ניסיון ב-Java (יתרון בלבד).",
+    "score_breakdown": [
+      "דורש 3 שנים +0",
+      "סטאק תואם חלקית +5",
+      "פול סטאק בכותרת +15",
+      "סיכוי נמוך לזימון -10"
+    ],
+    "posted": "2026-12-27",
+    "job_id": "54ff2e6ed5e60ad1"
   }
 ]
