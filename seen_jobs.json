@@ -2086,5 +2086,25 @@
     ],
     "posted": "2026-12-24",
     "job_id": "db3e4e8506d3ef2f"
+  },
+  {
+    "company": "Axon Pulse",
+    "title": "Generative AI Engineer",
+    "referral_contact": "LinkedIn",
+    "referral_type": "LinkedIn",
+    "location": "Tel Aviv",
+    "url": "https://www.linkedin.com/jobs/view/4505527115/",
+    "experience": "2+ years Python",
+    "discovered_at": "2026-12-27T11:06:45.034109",
+    "source": "linkedin",
+    "match_score": 87,
+    "match_reason": "יש לך Python, Docker, Linux וניסיון עם כלי AI לכתיבת קוד, אבל חסר לך מעט ביחס לדרישה של שנתיים ב-Python וניסיון מוכח בבניית סוכני AI (יתרון).",
+    "score_breakdown": [
+      "דורש 2 שנים +10",
+      "סטאק תואם +15",
+      "בונה מוצר בינה מלאכותית +12"
+    ],
+    "posted": "2026-12-27",
+    "job_id": "243553e95872aca4"
   }
 ]
