@@ -2149,5 +2149,25 @@
     ],
     "posted": "2026-12-27",
     "job_id": "7bc90a8d22c25f5d"
+  },
+  {
+    "company": "HiBob",
+    "title": "Junior Software Engineer, Applied AI",
+    "referral_contact": "LinkedIn",
+    "referral_type": "LinkedIn",
+    "location": "Tel Aviv",
+    "url": "https://www.linkedin.com/jobs/view/4507008894/",
+    "experience": "No prior full-time experience required",
+    "discovered_at": "2026-12-29T09:06:19.377045",
+    "source": "linkedin",
+    "match_score": 87,
+    "match_reason": "יש לך בסיס חזק בפיתוח, APIs, בסיסי נתונים ובדיקות, אבל כדאי שתציג פרויקט GenAI קונקרטי שבנית, ושים לב שנדרש תואר בהצטיינות, שלא מצוין בפרופיל שלך.",
+    "score_breakdown": [
+      "דורש 0 שנים +10",
+      "סטאק תואם +15",
+      "בונה מוצר בינה מלאכותית +12"
+    ],
+    "posted": "2026-12-29",
+    "job_id": "2b55f757b3ebf557"
   }
 ]
