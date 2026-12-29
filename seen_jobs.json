@@ -2169,5 +2169,26 @@
     ],
     "posted": "2026-12-29",
     "job_id": "2b55f757b3ebf557"
+  },
+  {
+    "company": "Challenge Group",
+    "title": "AI automation Engineer",
+    "referral_contact": "LinkedIn",
+    "referral_type": "LinkedIn",
+    "location": "Shoham",
+    "url": "https://www.linkedin.com/jobs/view/4505086557/",
+    "experience": "2+ years",
+    "discovered_at": "2026-12-29T12:51:35.166319",
+    "source": "linkedin",
+    "match_score": 75,
+    "match_reason": "יש לך ניסיון ב-Python, ‏REST APIs, ‏AWS ומסדי SQL/NoSQL, אבל חסר לך ניסיון מעשי מוכח בבניית סוכני LLM עם LangChain ואתה מעט מתחת לדרישת שנתיים ניסיון.",
+    "score_breakdown": [
+      "דורש 2 שנים +10",
+      "סטאק תואם +15",
+      "חסר כחובה: LangChain, AI Agents -12",
+      "בונה מוצר בינה מלאכותית +12"
+    ],
+    "posted": "2026-12-29",
+    "job_id": "7f481d499390f2f8"
   }
 ]
