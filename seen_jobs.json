@@ -2233,5 +2233,26 @@
     ],
     "posted": "2026-12-30",
     "job_id": "f7d46f284054fd7c"
+  },
+  {
+    "company": "Modial Energy",
+    "title": "Software Engineer",
+    "referral_contact": "LinkedIn",
+    "referral_type": "LinkedIn",
+    "location": "Tel Aviv",
+    "url": "https://www.linkedin.com/jobs/view/4505378486/",
+    "experience": "3+ years",
+    "discovered_at": "2026-12-30T13:52:19.540949",
+    "source": "linkedin",
+    "match_score": 63,
+    "match_reason": "יש לך ניסיון מתאים ב-Claude Code, ב-APIs, במסדי נתונים ובמערכות production, אבל נדרשות 3+ שנות ניסיון ויש לך כ-1.5, וחסר לך רקע ב-IoT ובפרוטוקולים תעשייתיים (יתרון בלבד).",
+    "score_breakdown": [
+      "דורש 3 שנים +0",
+      "סטאק תואם חלקית +5",
+      "פול סטאק בתיאור +5",
+      "עבודה עם כלי בינה מלאכותית +3"
+    ],
+    "posted": "2026-12-30",
+    "job_id": "ff5b28ed1129d8a0"
   }
 ]
