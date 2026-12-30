@@ -2210,5 +2210,28 @@
     ],
     "posted": "2026-12-29",
     "job_id": "dfd48e86afa1a04e"
+  },
+  {
+    "company": "HoneyBook",
+    "title": "Platform Engineer - Agents (Stencil)",
+    "referral_contact": "LinkedIn",
+    "referral_type": "LinkedIn",
+    "location": "Tel Aviv",
+    "url": "https://www.linkedin.com/jobs/view/4497422697/",
+    "experience": "Strong SWE background + recent AI agent work (no years stated)",
+    "discovered_at": "2026-12-30T09:53:38.297073",
+    "source": "linkedin",
+    "match_score": 71,
+    "match_reason": "יש לך התאמה טובה ב-TypeScript, ב-Full-Stack ובעבודה עם Claude Code, אבל חסר לך ניסיון מוכח בבניית סוכני AI בפרודקשן, ונדרש רקע הנדסי חזק.",
+    "score_breakdown": [
+      "שנים לא צוינו +5",
+      "סטאק תואם +15",
+      "חסר כחובה: Production AI agents -6",
+      "פול סטאק בתיאור +5",
+      "בונה מוצר בינה מלאכותית +12",
+      "סיכוי נמוך לזימון -10"
+    ],
+    "posted": "2026-12-30",
+    "job_id": "f7d46f284054fd7c"
   }
 ]
