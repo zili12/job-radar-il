@@ -2254,5 +2254,25 @@
     ],
     "posted": "2026-12-30",
     "job_id": "ff5b28ed1129d8a0"
+  },
+  {
+    "company": "Corpiler",
+    "title": "Product Engineer (Deployment Infrastructure)",
+    "referral_contact": "LinkedIn",
+    "referral_type": "LinkedIn",
+    "location": "Tel Aviv",
+    "url": "https://www.linkedin.com/jobs/view/4507890905/",
+    "experience": "Not stated (entry level)",
+    "discovered_at": "2027-01-01T15:53:13.283945",
+    "source": "linkedin",
+    "match_score": 72,
+    "match_reason": "הניסיון שלך ב-backend, ב-AWS CDK וב-CI/CD על SaaS מרובה לקוחות מתאים לתפקיד, אבל ייתכן שחסר לך עומק בטיפול בכשלים במערכות מבוזרות, ב-observability וב-rollback.",
+    "score_breakdown": [
+      "שנים לא צוינו +5",
+      "סטאק תואם חלקית +5",
+      "בונה מוצר בינה מלאכותית +12"
+    ],
+    "posted": "2027-01-01",
+    "job_id": "8059f8d3b7971a21"
   }
 ]
